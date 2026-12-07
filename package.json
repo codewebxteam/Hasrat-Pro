@@ -1,0 +1,25 @@
+{
+  "name": "hasrat-multivendor-marketplace",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Multi-Vendor B2B + B2C Marketplace Monorepo (Mobile, Admin Web, Shared, Cloud Functions, Firebase)",
+  "packageManager": "pnpm@10.26.0",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "dev:mobile": "pnpm --filter @marketplace/mobile start",
+    "dev:admin": "pnpm --filter @marketplace/admin-web dev",
+    "dev:functions": "pnpm --filter @marketplace/functions build:watch",
+    "build:shared": "pnpm --filter @marketplace/shared build",
+    "build:admin": "pnpm --filter @marketplace/admin-web build",
+    "build:functions": "pnpm --filter @marketplace/functions build",
+    "build": "pnpm build:shared && pnpm build:admin && pnpm build:functions",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  }
+}

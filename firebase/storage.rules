@@ -1,0 +1,16 @@
+rules_version = '2';
+
+// Media uploads are primarily handled via ImageKit with server-generated signatures.
+// Firebase Storage is locked down by default; only authenticated admins or specific
+// backend-managed paths can access it if used for generated PDFs/exports.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /invoices/{allPaths=**} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

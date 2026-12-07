@@ -1,0 +1,1201 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// This security rules file assumes the following Cloud Firestore
+// collections for the Multi-Vendor B2B + B2C Marketplace:
+//
+// 1. Collection: users
+//    Document ID: {userId} (matches Firebase Auth uid)
+//    Fields:
+//      - uid: string (required, immutable, == userId)
+//      - name: string (required, 2..120 chars)
+//      - email: string (optional, valid email, <= 254 chars)
+//      - phone: string (optional, 7..20 chars)
+//      - avatar: string (optional, valid URL, <= 2048 chars)
+//      - roles: list<string> (required, subset of ['buyer', 'seller'], 1..2 items)
+//      - activeRole: string (required, 'buyer' | 'seller')
+//      - accountStatus: string (required, 'active' | 'suspended' | 'pending_verification' | 'deactivated', admin/CF managed)
+//      - defaultAddressId: string (optional, <= 128 chars)
+//      - createdAt: timestamp | ISO string (required, immutable)
+//      - updatedAt: timestamp | ISO string (required)
+//
+// 2. Collection: userRoles
+//    Document ID: {roleRecordId}
+//    Fields:
+//      - id: string (required, immutable)
+//      - uid: string (required, immutable)
+//      - role: string (required, 'buyer' | 'seller')
+//      - status: string (required, 'active' | 'pending' | 'suspended' | 'revoked')
+//      - grantedAt: timestamp | ISO string (required, immutable)
+//      - grantedBy: string (optional, <= 128 chars)
+//
+// 3. Collection: sellerProfiles
+//    Document ID: {sellerId}
+//    Fields:
+//      - sellerId: string (required, immutable, == sellerId)
+//      - uid: string (required, immutable)
+//      - businessName: string (required, 2..200 chars)
+//      - businessType: string (required, 'manufacturer' | 'trader' | 'wholesaler' | 'distributor')
+//      - gstNumber: string (optional, <= 32 chars)
+//      - panNumber: string (optional, <= 32 chars)
+//      - fssaiNumber: string (optional, <= 32 chars)
+//      - factoryAddressId: string (optional, <= 128 chars)
+//      - warehouseAddressId: string (optional, <= 128 chars)
+//      - bankDetails: map (optional, { accountHolderName, bankName, accountNumberLast4, ifscCode, isVerified })
+//      - monthlyCapacityDescription: string (optional, <= 1000 chars)
+//      - verificationStatus: string (required, 'draft' | 'submitted' | 'under_review' | 'approved' | 'rejected' | 'resubmission_required')
+//      - rejectionReason: string (optional, <= 1000 chars, admin-only)
+//      - verifiedAt: timestamp | ISO string (optional, admin-only)
+//      - verifiedBy: string (optional, <= 128 chars, admin-only)
+//      - createdAt: timestamp | ISO string (required, immutable)
+//      - updatedAt: timestamp | ISO string (required)
+//
+// 4. Collection: sellerDocuments (SENSITIVE KYC / GST / BANK DOCS - NEVER PUBLIC)
+//    Document ID: {documentId}
+//    Fields:
+//      - id: string (required, immutable)
+//      - sellerId: string (required, immutable)
+//      - uid: string (required, immutable)
+//      - documentType: string (required, enum)
+//      - documentNumber: string (optional, <= 64 chars)
+//      - asset: MediaAsset map (required)
+//      - verificationStatus: string (required, 'pending' | 'verified' | 'rejected')
+//      - reviewNotes: string (optional, <= 1000 chars, admin-only)
+//      - reviewedBy: string (optional, <= 128 chars, admin-only)
+//      - reviewedAt: timestamp | ISO string (optional, admin-only)
+//      - createdAt: timestamp | ISO string (required, immutable)
+//
+// 5. Collection: stores
+//    Document ID: {storeId}
+//    Fields:
+//      - storeId, sellerId, uid, storeName, slug, description, logo?, banner?,
+//        city, state, businessType, verificationStatus, isVerifiedBadge, isActive,
+//        ratingAverage, reviewCount, minOrderAmount?, maxOrderCapacityDescription?,
+//        categories, createdAt, updatedAt
+//
+// 6. Collection: categories
+//    Document ID: {categoryId}
+//    Fields: id, name, slug, parentId, level, segment, description?, image?,
+//            isActive, sortOrder, requiresColdChain?, requiresFssai?, createdAt, updatedAt
+//
+// 7. Collection: categoryAttributes
+//    Document ID: {attributeId}
+//    Fields: id, categoryId, key, label, inputType, isRequired, isVariantAxis,
+//            isFilterable, unit?, options, sortOrder, createdAt, updatedAt
+//
+// 8. Collection: products
+//    Document ID: {productId}
+//    Fields: id, sellerId, storeId, categoryId, subcategoryId?, title, slug, skuCode?,
+//            description, unit, currency, basePrice, moqQuantity, minOrderAmount?,
+//            maxOrderCapacity?, bulkPriceTiers, gstRatePercent, attributes, images,
+//            videos, isFeatured, isRfqEnabled, status, rejectionReason?, ratingAverage,
+//            reviewCount, createdAt, updatedAt
+//
+// 9. Collection: productVariants
+//    Document ID: {variantId}
+//    Fields: id, productId, sellerId, sku, title, attributes, priceOverride?,
+//            moqOverride?, image?, isActive, createdAt, updatedAt
+//
+// 10. Collection: inventory (Cloud Functions write-only)
+//     Document ID: {inventoryId}
+//     Fields: id, productId, variantId?, sellerId, availableQuantity,
+//             reservedQuantity, lowStockThreshold, updatedAt
+//
+// 11. Collection: services
+//     Document ID: {serviceId}
+//     Fields: id, sellerId, storeId, categoryId, title, description, pricingModel,
+//             basePrice?, currency, serviceAreas, images, status, createdAt, updatedAt
+//
+// 12. Collection: carts
+//     Document ID: {buyerId}
+//     Fields: buyerId (== buyerId), items (list <= 100), updatedAt
+//
+// 13. Collection: wishlists
+//     Document ID: {wishlistId}
+//     Fields: id, buyerId, productId, sellerId, storeId, addedAt
+//
+// 14. Collection: addresses
+//     Document ID: {addressId}
+//     Fields: id, userId, label, recipientName, phone, line1, line2?, landmark?,
+//             city, state, postalCode, country, addressType, isDefault, createdAt, updatedAt
+//
+// 15. Collection: rfqs
+//     Document ID: {rfqId}
+//     Fields: id, rfqNumber, buyerId, sellerId, storeId, productId, variantId?,
+//             requestedQuantity, unit, selectedAttributes, targetUnitPrice?,
+//             deliveryAddress, notes?, status, expiresAt?, createdAt, updatedAt
+//
+// 16. Collection: quotations
+//     Document ID: {quotationId}
+//     Fields: id, quotationNumber, rfqId, buyerId, sellerId, storeId, productId,
+//             variantId?, currency, quantity, unit, unitPrice, discountAmount,
+//             taxAmount, gstRatePercent, packagingCharges, transportationCharges,
+//             totalAmount, deliveryTimelineDays, paymentTerms, validUntil, notes?,
+//             status, acceptedAt?, resultingOrderId?, createdAt, updatedAt
+//
+// 17. Collection: orders (Cloud Functions write-only)
+//     Document ID: {orderId}
+//     Fields: id, orderNumber, buyerId, ...
+//
+// 18. Collection: vendorOrders (Cloud Functions write-only)
+//     Document ID: {vendorOrderId}
+//     Fields: id, vendorOrderNumber, parentOrderId, buyerId, sellerId, storeId, ...
+//
+// 19. Collection: invoices (Cloud Functions write-only)
+//     Document ID: {invoiceId}
+//     Fields: id, invoiceNumber, parentOrderId, vendorOrderId, buyerId, sellerId, ...
+//
+// 20. Collection: shipments (Cloud Functions write-only)
+//     Document ID: {shipmentId}
+//     Fields: id, parentOrderId, vendorOrderId, buyerId, sellerId, ...
+//
+// 21. Collection: payments (Cloud Functions write-only)
+//     Document ID: {paymentId}
+//     Fields: id, parentOrderId, vendorOrderId?, buyerId, sellerId?, ...
+//
+// 22. Collection: reviews
+//     Document ID: {reviewId}
+//     Fields: id, buyerId, sellerId, storeId, productId?, vendorOrderId,
+//             rating (1..5), comment?, status ('published'|'hidden'|'flagged'), createdAt
+//
+// 23. Collection: notifications
+//     Document ID: {notificationId}
+//     Fields: id, recipientUid, recipientRole, title, body, category,
+//             referenceId?, isRead, createdAt
+//
+// 24. Collection: banners
+//     Document ID: {bannerId}
+//     Fields: id, title, image, targetType, targetId?, sortOrder, isActive,
+//             startsAt?, endsAt?, createdAt
+//
+// 25. Collection: coupons
+//     Document ID: {couponId}
+//     Fields: id, code, discountType, discountValue, minOrderAmount,
+//             maxDiscountAmount?, isActive, startsAt, endsAt, createdAt
+//
+// 26. Collection: appSettings
+//     Document ID: {settingId} (e.g. 'platform_config')
+//     Fields: id, orderThresholds, defaultGstPercent, quotationDefaultValidityDays,
+//             requireSellerApprovalBeforeListing, requireProductApprovalBeforePublish,
+//             updatedBy, updatedAt
+//
+// 27. Collection: adminUsers
+//     Document ID: {adminUid}
+//     Fields: uid, email, name, role, permissions, isActive, lastLoginAt?, createdAt, updatedAt
+//
+// 28. Collection: auditLogs (Cloud Functions write-only, immutable from clients)
+//     Document ID: {logId}
+//     Fields: id, actorUid, actorRole, action, targetCollection, targetId, metadata?, createdAt
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() &&
+        request.auth.token.isAdmin == true &&
+        request.auth.token.adminRole in [
+          'super_admin',
+          'operations_admin',
+          'verification_admin',
+          'finance_admin',
+          'catalogue_admin'
+        ];
+    }
+
+    function hasAdminRole(allowedRoles) {
+      return isAdmin() && request.auth.token.adminRole in allowedRoles;
+    }
+
+    function isSuperAdmin() {
+      return hasAdminRole(['super_admin']);
+    }
+
+    // Seller ownership: matches either direct uid == sellerId or sellerProfiles/{sellerId}.uid == auth.uid
+    function isSellerOwner(sellerId) {
+      return isAuthenticated() && (
+        request.auth.uid == sellerId ||
+        (
+          exists(/databases/$(database)/documents/sellerProfiles/$(sellerId)) &&
+          get(/databases/$(database)/documents/sellerProfiles/$(sellerId)).data.uid == request.auth.uid
+        )
+      );
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function validString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function validOptionalString(data, field, minLen, maxLen) {
+      return !(field in data) || validString(data[field], minLen, maxLen);
+    }
+
+    function isValidUrl(url) {
+      return url is string &&
+        url.size() >= 10 &&
+        url.size() <= 2048 &&
+        (url.matches("^https://.*") || url.matches("^http://.*"));
+    }
+
+    function isValidEmail(email) {
+      return email is string &&
+        email.size() >= 5 &&
+        email.size() <= 254 &&
+        email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    function isValidDateString(dateStr) {
+      return dateStr is string &&
+        dateStr.size() >= 19 &&
+        dateStr.size() <= 40 &&
+        dateStr.matches("^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}.*Z?$");
+    }
+
+    function isValidTimestampOrISO(val) {
+      return val is timestamp || isValidDateString(val);
+    }
+
+    function isValidMediaAsset(asset) {
+      return asset is map &&
+        asset.keys().hasAll(['fileId', 'url', 'fileType', 'folder', 'createdAt']) &&
+        asset.keys().hasOnly([
+          'fileId', 'url', 'thumbnailUrl', 'fileType', 'mimeType',
+          'sizeBytes', 'width', 'height', 'folder', 'createdAt'
+        ]) &&
+        validString(asset.fileId, 1, 200) &&
+        isValidUrl(asset.url) &&
+        (!('thumbnailUrl' in asset) || isValidUrl(asset.thumbnailUrl)) &&
+        asset.fileType in ['image', 'video', 'document'] &&
+        (!('mimeType' in asset) || validString(asset.mimeType, 3, 100)) &&
+        (!('sizeBytes' in asset) || (asset.sizeBytes is number && asset.sizeBytes >= 0 && asset.sizeBytes <= 104857600)) &&
+        (!('width' in asset) || (asset.width is number && asset.width >= 0 && asset.width <= 20000)) &&
+        (!('height' in asset) || (asset.height is number && asset.height >= 0 && asset.height <= 20000)) &&
+        validString(asset.folder, 1, 200) &&
+        isValidTimestampOrISO(asset.createdAt);
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidUser(data, userId) {
+      return hasRequiredFields(['uid', 'name', 'roles', 'activeRole', 'accountStatus', 'createdAt', 'updatedAt']) &&
+        hasOnlyAllowedFields([
+          'uid', 'name', 'email', 'phone', 'avatar', 'roles',
+          'activeRole', 'accountStatus', 'defaultAddressId', 'createdAt', 'updatedAt'
+        ]) &&
+        data.uid == userId &&
+        validString(data.name, 2, 120) &&
+        (!('email' in data) || isValidEmail(data.email)) &&
+        validOptionalString(data, 'phone', 7, 20) &&
+        (!('avatar' in data) || isValidUrl(data.avatar)) &&
+        data.roles is list &&
+        data.roles.size() >= 1 &&
+        data.roles.size() <= 2 &&
+        data.roles.hasOnly(['buyer', 'seller']) &&
+        data.activeRole in ['buyer', 'seller'] &&
+        data.activeRole in data.roles &&
+        data.accountStatus in ['active', 'suspended', 'pending_verification', 'deactivated'] &&
+        validOptionalString(data, 'defaultAddressId', 1, 128) &&
+        isValidTimestampOrISO(data.createdAt) &&
+        isValidTimestampOrISO(data.updatedAt);
+    }
+
+    function isValidUserRoleRecord(data, roleRecordId) {
+      return hasRequiredFields(['id', 'uid', 'role', 'status', 'grantedAt']) &&
+        hasOnlyAllowedFields(['id', 'uid', 'role', 'status', 'grantedAt', 'grantedBy']) &&
+        data.id == roleRecordId &&
+        validString(data.uid, 1, 128) &&
+        data.role in ['buyer', 'seller'] &&
+        data.status in ['active', 'pending', 'suspended', 'revoked'] &&
+        isValidTimestampOrISO(data.grantedAt) &&
+        validOptionalString(data, 'grantedBy', 1, 128);
+    }
+
+    function isValidBankDetails(bank) {
+      return bank is map &&
+        bank.keys().hasAll(['accountHolderName', 'bankName', 'accountNumberLast4', 'ifscCode', 'isVerified']) &&
+        bank.keys().hasOnly(['accountHolderName', 'bankName', 'accountNumberLast4', 'ifscCode', 'isVerified']) &&
+        validString(bank.accountHolderName, 2, 150) &&
+        validString(bank.bankName, 2, 150) &&
+        validString(bank.accountNumberLast4, 4, 4) &&
+        validString(bank.ifscCode, 6, 20) &&
+        bank.isVerified is bool;
+    }
+
+    function isValidSellerProfile(data, sellerId) {
+      return hasRequiredFields(['sellerId', 'uid', 'businessName', 'businessType', 'verificationStatus', 'createdAt', 'updatedAt']) &&
+        hasOnlyAllowedFields([
+          'sellerId', 'uid', 'businessName', 'businessType', 'gstNumber', 'panNumber',
+          'fssaiNumber', 'factoryAddressId', 'warehouseAddressId', 'bankDetails',
+          'monthlyCapacityDescription', 'verificationStatus', 'rejectionReason',
+          'verifiedAt', 'verifiedBy', 'createdAt', 'updatedAt'
+        ]) &&
+        data.sellerId == sellerId &&
+        validString(data.uid, 1, 128) &&
+        validString(data.businessName, 2, 200) &&
+        data.businessType in ['manufacturer', 'trader', 'wholesaler', 'distributor'] &&
+        validOptionalString(data, 'gstNumber', 5, 32) &&
+        validOptionalString(data, 'panNumber', 5, 32) &&
+        validOptionalString(data, 'fssaiNumber', 5, 32) &&
+        validOptionalString(data, 'factoryAddressId', 1, 128) &&
+        validOptionalString(data, 'warehouseAddressId', 1, 128) &&
+        (!('bankDetails' in data) || isValidBankDetails(data.bankDetails)) &&
+        validOptionalString(data, 'monthlyCapacityDescription', 1, 1000) &&
+        data.verificationStatus in ['draft', 'submitted', 'under_review', 'approved', 'rejected', 'resubmission_required'] &&
+        validOptionalString(data, 'rejectionReason', 1, 1000) &&
+        (!('verifiedAt' in data) || isValidTimestampOrISO(data.verifiedAt)) &&
+        validOptionalString(data, 'verifiedBy', 1, 128) &&
+        isValidTimestampOrISO(data.createdAt) &&
+        isValidTimestampOrISO(data.updatedAt);
+    }
+
+    function isValidSellerDocument(data, docId) {
+      return hasRequiredFields(['id', 'sellerId', 'uid', 'documentType', 'asset', 'verificationStatus', 'createdAt']) &&
+        hasOnlyAllowedFields([
+          'id', 'sellerId', 'uid', 'documentType', 'documentNumber', 'asset',
+          'verificationStatus', 'reviewNotes', 'reviewedBy', 'reviewedAt', 'createdAt'
+        ]) &&
+        data.id == docId &&
+        validString(data.sellerId, 1, 128) &&
+        validString(data.uid, 1, 128) &&
+        data.documentType in [
+          'gst_certificate', 'pan_card', 'bank_cancelled_cheque',
+          'factory_license', 'fssai_license', 'trade_license', 'other'
+        ] &&
+        validOptionalString(data, 'documentNumber', 2, 64) &&
+        isValidMediaAsset(data.asset) &&
+        data.verificationStatus in ['pending', 'verified', 'rejected'] &&
+        validOptionalString(data, 'reviewNotes', 1, 1000) &&
+        validOptionalString(data, 'reviewedBy', 1, 128) &&
+        (!('reviewedAt' in data) || isValidTimestampOrISO(data.reviewedAt)) &&
+        isValidTimestampOrISO(data.createdAt);
+    }
+
+    function isValidStore(data, storeId) {
+      return hasRequiredFields([
+          'storeId', 'sellerId', 'uid', 'storeName', 'slug', 'description',
+          'city', 'state', 'businessType', 'verificationStatus', 'isVerifiedBadge',
+          'isActive', 'ratingAverage', 'reviewCount', 'categories', 'createdAt', 'updatedAt'
+        ]) &&
+        hasOnlyAllowedFields([
+          'storeId', 'sellerId', 'uid', 'storeName', 'slug', 'description',
+          'logo', 'banner', 'city', 'state', 'businessType', 'verificationStatus',
+          'isVerifiedBadge', 'isActive', 'ratingAverage', 'reviewCount',
+          'minOrderAmount', 'maxOrderCapacityDescription', 'categories', 'createdAt', 'updatedAt'
+        ]) &&
+        data.storeId == storeId &&
+        validString(data.sellerId, 1, 128) &&
+        validString(data.uid, 1, 128) &&
+        validString(data.storeName, 2, 160) &&
+        validString(data.slug, 2, 160) &&
+        validString(data.description, 10, 3000) &&
+        (!('logo' in data) || isValidMediaAsset(data.logo)) &&
+        (!('banner' in data) || isValidMediaAsset(data.banner)) &&
+        validString(data.city, 2, 100) &&
+        validString(data.state, 2, 100) &&
+        data.businessType in ['manufacturer', 'trader', 'wholesaler', 'distributor'] &&
+        data.verificationStatus in ['draft', 'submitted', 'under_review', 'approved', 'rejected', 'resubmission_required'] &&
+        data.isVerifiedBadge is bool &&
+        data.isActive is bool &&
+        data.ratingAverage is number && data.ratingAverage >= 0 && data.ratingAverage <= 5 &&
+        data.reviewCount is int && data.reviewCount >= 0 &&
+        (!('minOrderAmount' in data) || (data.minOrderAmount is number && data.minOrderAmount >= 0)) &&
+        validOptionalString(data, 'maxOrderCapacityDescription', 1, 1000) &&
+        data.categories is list && data.categories.size() <= 50 &&
+        isValidTimestampOrISO(data.createdAt) &&
+        isValidTimestampOrISO(data.updatedAt);
+    }
+
+    function isValidCategory(data, categoryId) {
+      return hasRequiredFields(['id', 'name', 'slug', 'parentId', 'level', 'segment', 'isActive', 'sortOrder', 'createdAt', 'updatedAt']) &&
+        hasOnlyAllowedFields([
+          'id', 'name', 'slug', 'parentId', 'level', 'segment', 'description',
+          'image', 'isActive', 'sortOrder', 'requiresColdChain', 'requiresFssai', 'createdAt', 'updatedAt'
+        ]) &&
+        data.id == categoryId &&
+        validString(data.name, 1, 120) &&
+        validString(data.slug, 1, 120) &&
+        (data.parentId == null || validString(data.parentId, 1, 128)) &&
+        data.level is int && data.level >= 0 && data.level <= 10 &&
+        data.segment in ['meat', 'clothing', 'services', 'general'] &&
+        validOptionalString(data, 'description', 0, 2000) &&
+        (!('image' in data) || isValidMediaAsset(data.image)) &&
+        data.isActive is bool &&
+        data.sortOrder is int && data.sortOrder >= 0 && data.sortOrder <= 100000 &&
+        (!('requiresColdChain' in data) || data.requiresColdChain is bool) &&
+        (!('requiresFssai' in data) || data.requiresFssai is bool) &&
+        isValidTimestampOrISO(data.createdAt) &&
+        isValidTimestampOrISO(data.updatedAt);
+    }
+
+    function isValidCategoryAttribute(data, attrId) {
+      return hasRequiredFields([
+          'id', 'categoryId', 'key', 'label', 'inputType', 'isRequired',
+          'isVariantAxis', 'isFilterable', 'options', 'sortOrder', 'createdAt', 'updatedAt'
+        ]) &&
+        hasOnlyAllowedFields([
+          'id', 'categoryId', 'key', 'label', 'inputType', 'isRequired',
+          'isVariantAxis', 'isFilterable', 'unit', 'options', 'sortOrder', 'createdAt', 'updatedAt'
+        ]) &&
+        data.id == attrId &&
+        validString(data.categoryId, 1, 128) &&
+        validString(data.key, 1, 80) &&
+        validString(data.label, 1, 120) &&
+        data.inputType in ['text', 'number', 'select', 'multiselect', 'color', 'weight', 'unit'] &&
+        data.isRequired is bool &&
+        data.isVariantAxis is bool &&
+        data.isFilterable is bool &&
+        validOptionalString(data, 'unit', 1, 32) &&
+        data.options is list && data.options.size() <= 200 &&
+        data.sortOrder is int && data.sortOrder >= 0 && data.sortOrder <= 100000 &&
+        isValidTimestampOrISO(data.createdAt) &&
+        isValidTimestampOrISO(data.updatedAt);
+    }
+
+    function isValidProduct(data, productId) {
+      return hasRequiredFields([
+          'id', 'sellerId', 'storeId', 'categoryId', 'title', 'slug', 'description',
+          'unit', 'currency', 'basePrice', 'moqQuantity', 'bulkPriceTiers', 'gstRatePercent',
+          'attributes', 'images', 'videos', 'isFeatured', 'isRfqEnabled', 'status',
+          'ratingAverage', 'reviewCount', 'createdAt', 'updatedAt'
+        ]) &&
+        hasOnlyAllowedFields([
+          'id', 'sellerId', 'storeId', 'categoryId', 'subcategoryId', 'title', 'slug',
+          'skuCode', 'description', 'unit', 'currency', 'basePrice', 'moqQuantity',
+          'minOrderAmount', 'maxOrderCapacity', 'bulkPriceTiers', 'gstRatePercent',
+          'attributes', 'images', 'videos', 'isFeatured', 'isRfqEnabled', 'status',
+          'rejectionReason', 'ratingAverage', 'reviewCount', 'createdAt', 'updatedAt'
+        ]) &&
+        data.id == productId &&
+        validString(data.sellerId, 1, 128) &&
+        validString(data.storeId, 1, 128) &&
+        validString(data.categoryId, 1, 128) &&
+        validOptionalString(data, 'subcategoryId', 1, 128) &&
+        validString(data.title, 3, 200) &&
+        validString(data.slug, 2, 220) &&
+        validOptionalString(data, 'skuCode', 1, 80) &&
+        validString(data.description, 10, 5000) &&
+        validString(data.unit, 1, 40) &&
+        data.currency == 'INR' &&
+        data.basePrice is number && data.basePrice > 0 && data.basePrice <= 1000000000 &&
+        data.moqQuantity is int && data.moqQuantity >= 1 && data.moqQuantity <= 10000000 &&
+        (!('minOrderAmount' in data) || (data.minOrderAmount is number && data.minOrderAmount >= 0)) &&
+        (!('maxOrderCapacity' in data) || (data.maxOrderCapacity is int && data.maxOrderCapacity >= 1)) &&
+        data.bulkPriceTiers is list && data.bulkPriceTiers.size() <= 20 &&
+        data.gstRatePercent is number && data.gstRatePercent >= 0 && data.gstRatePercent <= 28 &&
+        data.attributes is map && data.attributes.size() <= 50 &&
+        data.images is list && data.images.size() <= 20 &&
+        data.videos is list && data.videos.size() <= 5 &&
+        data.isFeatured is bool &&
+        data.isRfqEnabled is bool &&
+        data.status in ['draft', 'pending_approval', 'active', 'inactive', 'rejected'] &&
+        validOptionalString(data, 'rejectionReason', 1, 1000) &&
+        data.ratingAverage is number && data.ratingAverage >= 0 && data.ratingAverage <= 5 &&
+        data.reviewCount is int && data.reviewCount >= 0 &&
+        isValidTimestampOrISO(data.createdAt) &&
+        isValidTimestampOrISO(data.updatedAt);
+    }
+
+    function isValidProductVariant(data, variantId) {
+      return hasRequiredFields(['id', 'productId', 'sellerId', 'sku', 'title', 'attributes', 'isActive', 'createdAt', 'updatedAt']) &&
+        hasOnlyAllowedFields([
+          'id', 'productId', 'sellerId', 'sku', 'title', 'attributes',
+          'priceOverride', 'moqOverride', 'image', 'isActive', 'createdAt', 'updatedAt'
+        ]) &&
+        data.id == variantId &&
+        validString(data.productId, 1, 128) &&
+        validString(data.sellerId, 1, 128) &&
+        validString(data.sku, 1, 80) &&
+        validString(data.title, 1, 160) &&
+        data.attributes is map && data.attributes.size() <= 20 &&
+        (!('priceOverride' in data) || (data.priceOverride is number && data.priceOverride > 0)) &&
+        (!('moqOverride' in data) || (data.moqOverride is int && data.moqOverride >= 1)) &&
+        (!('image' in data) || isValidMediaAsset(data.image)) &&
+        data.isActive is bool &&
+        isValidTimestampOrISO(data.createdAt) &&
+        isValidTimestampOrISO(data.updatedAt);
+    }
+
+    function isValidServiceItem(data, serviceId) {
+      return hasRequiredFields([
+          'id', 'sellerId', 'storeId', 'categoryId', 'title', 'description',
+          'pricingModel', 'currency', 'serviceAreas', 'images', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        hasOnlyAllowedFields([
+          'id', 'sellerId', 'storeId', 'categoryId', 'title', 'description',
+          'pricingModel', 'basePrice', 'currency', 'serviceAreas', 'images',
+          'status', 'createdAt', 'updatedAt'
+        ]) &&
+        data.id == serviceId &&
+        validString(data.sellerId, 1, 128) &&
+        validString(data.storeId, 1, 128) &&
+        validString(data.categoryId, 1, 128) &&
+        validString(data.title, 3, 200) &&
+        validString(data.description, 10, 5000) &&
+        data.pricingModel in ['fixed', 'hourly', 'per_unit', 'quote_based'] &&
+        (!('basePrice' in data) || (data.basePrice is number && data.basePrice >= 0)) &&
+        data.currency == 'INR' &&
+        data.serviceAreas is list && data.serviceAreas.size() <= 100 &&
+        data.images is list && data.images.size() <= 20 &&
+        data.status in ['draft', 'pending_approval', 'active', 'inactive', 'rejected'] &&
+        isValidTimestampOrISO(data.createdAt) &&
+        isValidTimestampOrISO(data.updatedAt);
+    }
+
+    function isValidCart(data, buyerId) {
+      return hasRequiredFields(['buyerId', 'items', 'updatedAt']) &&
+        hasOnlyAllowedFields(['buyerId', 'items', 'updatedAt']) &&
+        data.buyerId == buyerId &&
+        data.items is list &&
+        data.items.size() <= 100 &&
+        isValidTimestampOrISO(data.updatedAt);
+    }
+
+    function isValidWishlistItem(data, wishlistId) {
+      return hasRequiredFields(['id', 'buyerId', 'productId', 'sellerId', 'storeId', 'addedAt']) &&
+        hasOnlyAllowedFields(['id', 'buyerId', 'productId', 'sellerId', 'storeId', 'addedAt']) &&
+        data.id == wishlistId &&
+        validString(data.buyerId, 1, 128) &&
+        validString(data.productId, 1, 128) &&
+        validString(data.sellerId, 1, 128) &&
+        validString(data.storeId, 1, 128) &&
+        isValidTimestampOrISO(data.addedAt);
+    }
+
+    function isValidAddress(data, addressId) {
+      return hasRequiredFields([
+          'id', 'userId', 'label', 'recipientName', 'phone', 'line1',
+          'city', 'state', 'postalCode', 'country', 'addressType', 'isDefault',
+          'createdAt', 'updatedAt'
+        ]) &&
+        hasOnlyAllowedFields([
+          'id', 'userId', 'label', 'recipientName', 'phone', 'line1', 'line2', 'landmark',
+          'city', 'state', 'postalCode', 'country', 'addressType', 'isDefault',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.id == addressId &&
+        validString(data.userId, 1, 128) &&
+        validString(data.label, 1, 60) &&
+        validString(data.recipientName, 2, 120) &&
+        validString(data.phone, 7, 20) &&
+        validString(data.line1, 3, 300) &&
+        validOptionalString(data, 'line2', 1, 300) &&
+        validOptionalString(data, 'landmark', 1, 200) &&
+        validString(data.city, 2, 100) &&
+        validString(data.state, 2, 100) &&
+        validString(data.postalCode, 4, 20) &&
+        validString(data.country, 2, 80) &&
+        data.addressType in ['delivery', 'billing', 'warehouse', 'factory'] &&
+        data.isDefault is bool &&
+        isValidTimestampOrISO(data.createdAt) &&
+        isValidTimestampOrISO(data.updatedAt);
+    }
+
+    function isValidRfqDeliveryAddress(addr) {
+      return addr is map &&
+        addr.keys().hasAll(['city', 'state', 'postalCode', 'country']) &&
+        addr.keys().hasOnly(['city', 'state', 'postalCode', 'country']) &&
+        validString(addr.city, 2, 100) &&
+        validString(addr.state, 2, 100) &&
+        validString(addr.postalCode, 4, 20) &&
+        validString(addr.country, 2, 80);
+    }
+
+    function isValidRfq(data, rfqId) {
+      return hasRequiredFields([
+          'id', 'rfqNumber', 'buyerId', 'sellerId', 'storeId', 'productId',
+          'requestedQuantity', 'unit', 'selectedAttributes', 'deliveryAddress',
+          'status', 'createdAt', 'updatedAt'
+        ]) &&
+        hasOnlyAllowedFields([
+          'id', 'rfqNumber', 'buyerId', 'sellerId', 'storeId', 'productId', 'variantId',
+          'requestedQuantity', 'unit', 'selectedAttributes', 'targetUnitPrice',
+          'deliveryAddress', 'notes', 'status', 'expiresAt', 'createdAt', 'updatedAt'
+        ]) &&
+        data.id == rfqId &&
+        validString(data.rfqNumber, 3, 64) &&
+        validString(data.buyerId, 1, 128) &&
+        validString(data.sellerId, 1, 128) &&
+        validString(data.storeId, 1, 128) &&
+        validString(data.productId, 1, 128) &&
+        validOptionalString(data, 'variantId', 1, 128) &&
+        data.requestedQuantity is int && data.requestedQuantity >= 1 && data.requestedQuantity <= 100000000 &&
+        validString(data.unit, 1, 40) &&
+        data.selectedAttributes is map && data.selectedAttributes.size() <= 30 &&
+        (!('targetUnitPrice' in data) || (data.targetUnitPrice is number && data.targetUnitPrice > 0)) &&
+        isValidRfqDeliveryAddress(data.deliveryAddress) &&
+        validOptionalString(data, 'notes', 0, 1000) &&
+        data.status in ['submitted', 'under_review', 'quoted', 'accepted', 'rejected', 'expired', 'cancelled'] &&
+        (!('expiresAt' in data) || isValidTimestampOrISO(data.expiresAt)) &&
+        isValidTimestampOrISO(data.createdAt) &&
+        isValidTimestampOrISO(data.updatedAt);
+    }
+
+    function isValidQuotation(data, quotationId) {
+      return hasRequiredFields([
+          'id', 'quotationNumber', 'rfqId', 'buyerId', 'sellerId', 'storeId', 'productId',
+          'currency', 'quantity', 'unit', 'unitPrice', 'discountAmount', 'taxAmount',
+          'gstRatePercent', 'packagingCharges', 'transportationCharges', 'totalAmount',
+          'deliveryTimelineDays', 'paymentTerms', 'validUntil', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        hasOnlyAllowedFields([
+          'id', 'quotationNumber', 'rfqId', 'buyerId', 'sellerId', 'storeId', 'productId',
+          'variantId', 'currency', 'quantity', 'unit', 'unitPrice', 'discountAmount', 'taxAmount',
+          'gstRatePercent', 'packagingCharges', 'transportationCharges', 'totalAmount',
+          'deliveryTimelineDays', 'paymentTerms', 'validUntil', 'notes', 'status',
+          'acceptedAt', 'resultingOrderId', 'createdAt', 'updatedAt'
+        ]) &&
+        data.id == quotationId &&
+        validString(data.quotationNumber, 3, 64) &&
+        validString(data.rfqId, 1, 128) &&
+        validString(data.buyerId, 1, 128) &&
+        validString(data.sellerId, 1, 128) &&
+        validString(data.storeId, 1, 128) &&
+        validString(data.productId, 1, 128) &&
+        validOptionalString(data, 'variantId', 1, 128) &&
+        data.currency == 'INR' &&
+        data.quantity is int && data.quantity >= 1 &&
+        validString(data.unit, 1, 40) &&
+        data.unitPrice is number && data.unitPrice > 0 &&
+        data.discountAmount is number && data.discountAmount >= 0 &&
+        data.taxAmount is number && data.taxAmount >= 0 &&
+        data.gstRatePercent is number && data.gstRatePercent >= 0 && data.gstRatePercent <= 28 &&
+        data.packagingCharges is number && data.packagingCharges >= 0 &&
+        data.transportationCharges is number && data.transportationCharges >= 0 &&
+        data.totalAmount is number && data.totalAmount > 0 &&
+        data.deliveryTimelineDays is int && data.deliveryTimelineDays >= 1 && data.deliveryTimelineDays <= 3650 &&
+        validString(data.paymentTerms, 2, 500) &&
+        isValidTimestampOrISO(data.validUntil) &&
+        validOptionalString(data, 'notes', 0, 2000) &&
+        data.status in ['sent', 'revised', 'accepted', 'rejected', 'expired'] &&
+        (!('acceptedAt' in data) || isValidTimestampOrISO(data.acceptedAt)) &&
+        validOptionalString(data, 'resultingOrderId', 1, 128) &&
+        isValidTimestampOrISO(data.createdAt) &&
+        isValidTimestampOrISO(data.updatedAt);
+    }
+
+    function isValidReview(data, reviewId) {
+      return hasRequiredFields(['id', 'buyerId', 'sellerId', 'storeId', 'vendorOrderId', 'rating', 'status', 'createdAt']) &&
+        hasOnlyAllowedFields([
+          'id', 'buyerId', 'sellerId', 'storeId', 'productId',
+          'vendorOrderId', 'rating', 'comment', 'status', 'createdAt'
+        ]) &&
+        data.id == reviewId &&
+        validString(data.buyerId, 1, 128) &&
+        validString(data.sellerId, 1, 128) &&
+        validString(data.storeId, 1, 128) &&
+        validOptionalString(data, 'productId', 1, 128) &&
+        validString(data.vendorOrderId, 1, 128) &&
+        data.rating is int && data.rating >= 1 && data.rating <= 5 &&
+        validOptionalString(data, 'comment', 0, 2000) &&
+        data.status in ['published', 'hidden', 'flagged'] &&
+        isValidTimestampOrISO(data.createdAt);
+    }
+
+    function isValidBanner(data, bannerId) {
+      return hasRequiredFields(['id', 'title', 'image', 'targetType', 'sortOrder', 'isActive', 'createdAt']) &&
+        hasOnlyAllowedFields(['id', 'title', 'image', 'targetType', 'targetId', 'sortOrder', 'isActive', 'startsAt', 'endsAt', 'createdAt']) &&
+        data.id == bannerId &&
+        validString(data.title, 1, 160) &&
+        isValidMediaAsset(data.image) &&
+        data.targetType in ['category', 'store', 'product', 'external', 'none'] &&
+        validOptionalString(data, 'targetId', 1, 500) &&
+        data.sortOrder is int && data.sortOrder >= 0 && data.sortOrder <= 100000 &&
+        data.isActive is bool &&
+        (!('startsAt' in data) || isValidTimestampOrISO(data.startsAt)) &&
+        (!('endsAt' in data) || isValidTimestampOrISO(data.endsAt)) &&
+        isValidTimestampOrISO(data.createdAt);
+    }
+
+    function isValidCoupon(data, couponId) {
+      return hasRequiredFields(['id', 'code', 'discountType', 'discountValue', 'minOrderAmount', 'isActive', 'startsAt', 'endsAt', 'createdAt']) &&
+        hasOnlyAllowedFields(['id', 'code', 'discountType', 'discountValue', 'minOrderAmount', 'maxDiscountAmount', 'isActive', 'startsAt', 'endsAt', 'createdAt']) &&
+        data.id == couponId &&
+        validString(data.code, 2, 40) &&
+        data.discountType in ['percentage', 'fixed'] &&
+        data.discountValue is number && data.discountValue > 0 &&
+        (data.discountType != 'percentage' || data.discountValue <= 100) &&
+        data.minOrderAmount is number && data.minOrderAmount >= 0 &&
+        (!('maxDiscountAmount' in data) || (data.maxDiscountAmount is number && data.maxDiscountAmount > 0)) &&
+        data.isActive is bool &&
+        isValidTimestampOrISO(data.startsAt) &&
+        isValidTimestampOrISO(data.endsAt) &&
+        isValidTimestampOrISO(data.createdAt);
+    }
+
+    function isValidAppSettings(data, settingId) {
+      return hasRequiredFields([
+          'id', 'orderThresholds', 'defaultGstPercent', 'quotationDefaultValidityDays',
+          'requireSellerApprovalBeforeListing', 'requireProductApprovalBeforePublish',
+          'updatedBy', 'updatedAt'
+        ]) &&
+        hasOnlyAllowedFields([
+          'id', 'orderThresholds', 'defaultGstPercent', 'quotationDefaultValidityDays',
+          'requireSellerApprovalBeforeListing', 'requireProductApprovalBeforePublish',
+          'updatedBy', 'updatedAt'
+        ]) &&
+        data.id == settingId &&
+        data.orderThresholds is map &&
+        data.orderThresholds.keys().hasAll([
+          'wholesaleMinAmount', 'bulkMinAmount', 'largeBulkMinAmount', 'megaBulkMinAmount', 'currency'
+        ]) &&
+        data.orderThresholds.keys().hasOnly([
+          'wholesaleMinAmount', 'bulkMinAmount', 'largeBulkMinAmount', 'megaBulkMinAmount', 'currency'
+        ]) &&
+        data.orderThresholds.wholesaleMinAmount is number && data.orderThresholds.wholesaleMinAmount >= 0 &&
+        data.orderThresholds.bulkMinAmount is number && data.orderThresholds.bulkMinAmount >= 0 &&
+        data.orderThresholds.largeBulkMinAmount is number && data.orderThresholds.largeBulkMinAmount >= 0 &&
+        data.orderThresholds.megaBulkMinAmount is number && data.orderThresholds.megaBulkMinAmount >= 0 &&
+        data.orderThresholds.currency == 'INR' &&
+        data.defaultGstPercent is number && data.defaultGstPercent >= 0 && data.defaultGstPercent <= 28 &&
+        data.quotationDefaultValidityDays is int && data.quotationDefaultValidityDays >= 1 && data.quotationDefaultValidityDays <= 365 &&
+        data.requireSellerApprovalBeforeListing is bool &&
+        data.requireProductApprovalBeforePublish is bool &&
+        validString(data.updatedBy, 1, 128) &&
+        isValidTimestampOrISO(data.updatedAt);
+    }
+
+    function isValidAdminUser(data, adminUid) {
+      return hasRequiredFields(['uid', 'email', 'name', 'role', 'permissions', 'isActive', 'createdAt', 'updatedAt']) &&
+        hasOnlyAllowedFields(['uid', 'email', 'name', 'role', 'permissions', 'isActive', 'lastLoginAt', 'createdAt', 'updatedAt']) &&
+        data.uid == adminUid &&
+        isValidEmail(data.email) &&
+        validString(data.name, 2, 120) &&
+        data.role in ['super_admin', 'operations_admin', 'verification_admin', 'finance_admin', 'catalogue_admin'] &&
+        data.permissions is list && data.permissions.size() <= 100 &&
+        data.isActive is bool &&
+        (!('lastLoginAt' in data) || isValidTimestampOrISO(data.lastLoginAt)) &&
+        isValidTimestampOrISO(data.createdAt) &&
+        isValidTimestampOrISO(data.updatedAt);
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // 1. users (PII protected: owner read/update safe fields only; no role/status escalation)
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      allow create: if isValidUser(request.resource.data, userId) && (
+        (
+          isOwner(userId) &&
+          request.resource.data.roles.hasOnly(['buyer', 'seller']) &&
+          request.resource.data.accountStatus in ['active', 'pending_verification']
+        ) ||
+        isSuperAdmin()
+      );
+      allow update: if isValidUser(request.resource.data, userId) &&
+        areImmutableFieldsUnchanged(['uid', 'createdAt']) && (
+        (
+          isOwner(userId) &&
+          areImmutableFieldsUnchanged(['roles', 'accountStatus']) &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'name', 'phone', 'avatar', 'activeRole', 'defaultAddressId', 'updatedAt'
+          ])
+        ) ||
+        hasAdminRole(['super_admin', 'operations_admin', 'verification_admin'])
+      );
+      allow delete: if isSuperAdmin();
+    }
+
+    // 2. userRoles (owner reads own; writes restricted to Cloud Functions / super_admin)
+    match /userRoles/{roleRecordId} {
+      allow read: if (isAuthenticated() && resource.data.uid == request.auth.uid) || isAdmin();
+      allow create: if isSuperAdmin() && isValidUserRoleRecord(request.resource.data, roleRecordId);
+      allow update: if isSuperAdmin() &&
+        isValidUserRoleRecord(request.resource.data, roleRecordId) &&
+        areImmutableFieldsUnchanged(['id', 'uid', 'grantedAt']);
+      allow delete: if isSuperAdmin();
+    }
+
+    // 3. sellerProfiles (seller reads own & creates/updates onboarding fields; verification_admin/super_admin verifies)
+    match /sellerProfiles/{sellerId} {
+      allow read: if isOwner(resource.data.uid) || isOwner(sellerId) ||
+        hasAdminRole(['super_admin', 'verification_admin', 'operations_admin', 'finance_admin']);
+      allow create: if isValidSellerProfile(request.resource.data, sellerId) && (
+        (
+          isOwner(request.resource.data.uid) &&
+          request.resource.data.verificationStatus in ['draft', 'submitted'] &&
+          !('rejectionReason' in request.resource.data) &&
+          !('verifiedAt' in request.resource.data) &&
+          !('verifiedBy' in request.resource.data) &&
+          (!('bankDetails' in request.resource.data) || request.resource.data.bankDetails.isVerified == false)
+        ) ||
+        hasAdminRole(['super_admin', 'verification_admin'])
+      );
+      allow update: if isValidSellerProfile(request.resource.data, sellerId) &&
+        areImmutableFieldsUnchanged(['sellerId', 'uid', 'createdAt']) && (
+        (
+          isOwner(resource.data.uid) &&
+          areImmutableFieldsUnchanged(['rejectionReason', 'verifiedAt', 'verifiedBy', 'bankDetails']) &&
+          (
+            (resource.data.verificationStatus in ['draft', 'resubmission_required'] &&
+             request.resource.data.verificationStatus in ['draft', 'submitted']) ||
+            request.resource.data.verificationStatus == resource.data.verificationStatus
+          )
+        ) ||
+        hasAdminRole(['super_admin', 'verification_admin'])
+      );
+      allow delete: if isSuperAdmin();
+    }
+
+    // 4. sellerDocuments (SENSITIVE KYC/GST/BANK DOCS: strictly owner seller + verification_admin/super_admin ONLY; NEVER public)
+    match /sellerDocuments/{documentId} {
+      allow read: if isOwner(resource.data.uid) || isSellerOwner(resource.data.sellerId) ||
+        hasAdminRole(['super_admin', 'verification_admin']);
+      allow create: if isValidSellerDocument(request.resource.data, documentId) && (
+        (
+          isOwner(request.resource.data.uid) &&
+          isSellerOwner(request.resource.data.sellerId) &&
+          request.resource.data.verificationStatus == 'pending' &&
+          !('reviewNotes' in request.resource.data) &&
+          !('reviewedBy' in request.resource.data) &&
+          !('reviewedAt' in request.resource.data)
+        ) ||
+        hasAdminRole(['super_admin', 'verification_admin'])
+      );
+      allow update: if isValidSellerDocument(request.resource.data, documentId) &&
+        areImmutableFieldsUnchanged(['id', 'sellerId', 'uid', 'createdAt']) &&
+        hasAdminRole(['super_admin', 'verification_admin']);
+      allow delete: if (isOwner(resource.data.uid) && resource.data.verificationStatus != 'verified') ||
+        hasAdminRole(['super_admin', 'verification_admin']);
+    }
+
+    // 5. stores (public read for active & approved stores; seller reads own; admin/CF writes)
+    match /stores/{storeId} {
+      allow read: if (resource.data.isActive == true && resource.data.verificationStatus == 'approved') ||
+        isOwner(resource.data.uid) ||
+        isSellerOwner(resource.data.sellerId) ||
+        isAdmin();
+      allow create: if hasAdminRole(['super_admin', 'verification_admin', 'operations_admin']) &&
+        isValidStore(request.resource.data, storeId);
+      allow update: if hasAdminRole(['super_admin', 'verification_admin', 'operations_admin']) &&
+        isValidStore(request.resource.data, storeId) &&
+        areImmutableFieldsUnchanged(['storeId', 'sellerId', 'uid', 'createdAt']);
+      allow delete: if isSuperAdmin();
+    }
+
+    // 6. categories (public read; catalogue_admin / super_admin write)
+    match /categories/{categoryId} {
+      allow read: if true;
+      allow create: if hasAdminRole(['super_admin', 'catalogue_admin']) &&
+        isValidCategory(request.resource.data, categoryId);
+      allow update: if hasAdminRole(['super_admin', 'catalogue_admin']) &&
+        isValidCategory(request.resource.data, categoryId) &&
+        areImmutableFieldsUnchanged(['id', 'createdAt']);
+      allow delete: if hasAdminRole(['super_admin', 'catalogue_admin']);
+    }
+
+    // 7. categoryAttributes (public read; catalogue_admin / super_admin write)
+    match /categoryAttributes/{attributeId} {
+      allow read: if true;
+      allow create: if hasAdminRole(['super_admin', 'catalogue_admin']) &&
+        isValidCategoryAttribute(request.resource.data, attributeId);
+      allow update: if hasAdminRole(['super_admin', 'catalogue_admin']) &&
+        isValidCategoryAttribute(request.resource.data, attributeId) &&
+        areImmutableFieldsUnchanged(['id', 'createdAt']);
+      allow delete: if hasAdminRole(['super_admin', 'catalogue_admin']);
+    }
+
+    // 8. products (public read for active products; seller owner & catalogue_admin/super_admin manage)
+    match /products/{productId} {
+      allow read: if resource.data.status == 'active' ||
+        isSellerOwner(resource.data.sellerId) ||
+        isAdmin();
+      allow create: if isValidProduct(request.resource.data, productId) && (
+        (
+          isSellerOwner(request.resource.data.sellerId) &&
+          request.resource.data.status in ['draft', 'pending_approval'] &&
+          request.resource.data.isFeatured == false &&
+          request.resource.data.ratingAverage == 0 &&
+          request.resource.data.reviewCount == 0 &&
+          !('rejectionReason' in request.resource.data)
+        ) ||
+        hasAdminRole(['super_admin', 'catalogue_admin'])
+      );
+      allow update: if isValidProduct(request.resource.data, productId) &&
+        areImmutableFieldsUnchanged(['id', 'sellerId', 'storeId', 'createdAt']) && (
+        (
+          isSellerOwner(resource.data.sellerId) &&
+          areImmutableFieldsUnchanged(['isFeatured', 'ratingAverage', 'reviewCount', 'rejectionReason']) &&
+          (
+            request.resource.data.status == resource.data.status ||
+            request.resource.data.status in ['draft', 'pending_approval', 'inactive']
+          )
+        ) ||
+        hasAdminRole(['super_admin', 'catalogue_admin'])
+      );
+      allow delete: if isSellerOwner(resource.data.sellerId) ||
+        hasAdminRole(['super_admin', 'catalogue_admin']);
+    }
+
+    // 9. productVariants (public read for active variants; seller owner & catalogue_admin/super_admin write)
+    match /productVariants/{variantId} {
+      allow read: if resource.data.isActive == true ||
+        isSellerOwner(resource.data.sellerId) ||
+        isAdmin();
+      allow create: if isValidProductVariant(request.resource.data, variantId) && (
+        isSellerOwner(request.resource.data.sellerId) ||
+        hasAdminRole(['super_admin', 'catalogue_admin'])
+      );
+      allow update: if isValidProductVariant(request.resource.data, variantId) &&
+        areImmutableFieldsUnchanged(['id', 'productId', 'sellerId', 'createdAt']) && (
+        isSellerOwner(resource.data.sellerId) ||
+        hasAdminRole(['super_admin', 'catalogue_admin'])
+      );
+      allow delete: if isSellerOwner(resource.data.sellerId) ||
+        hasAdminRole(['super_admin', 'catalogue_admin']);
+    }
+
+    // 10. inventory (public read; quantity updates via Cloud Functions ONLY)
+    match /inventory/{inventoryId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // 11. services (public read for active services; seller owner & catalogue_admin/super_admin write)
+    match /services/{serviceId} {
+      allow read: if resource.data.status == 'active' ||
+        isSellerOwner(resource.data.sellerId) ||
+        isAdmin();
+      allow create: if isValidServiceItem(request.resource.data, serviceId) && (
+        (
+          isSellerOwner(request.resource.data.sellerId) &&
+          request.resource.data.status in ['draft', 'pending_approval']
+        ) ||
+        hasAdminRole(['super_admin', 'catalogue_admin'])
+      );
+      allow update: if isValidServiceItem(request.resource.data, serviceId) &&
+        areImmutableFieldsUnchanged(['id', 'sellerId', 'storeId', 'createdAt']) && (
+        (
+          isSellerOwner(resource.data.sellerId) &&
+          (
+            request.resource.data.status == resource.data.status ||
+            request.resource.data.status in ['draft', 'pending_approval', 'inactive']
+          )
+        ) ||
+        hasAdminRole(['super_admin', 'catalogue_admin'])
+      );
+      allow delete: if isSellerOwner(resource.data.sellerId) ||
+        hasAdminRole(['super_admin', 'catalogue_admin']);
+    }
+
+    // 12. carts (buyer owner read/write own)
+    match /carts/{buyerId} {
+      allow read: if isOwner(buyerId);
+      allow create, update: if isOwner(buyerId) && isValidCart(request.resource.data, buyerId);
+      allow delete: if isOwner(buyerId);
+    }
+
+    // 13. wishlists (buyer owner read/write own)
+    match /wishlists/{wishlistId} {
+      allow read: if isAuthenticated() && resource.data.buyerId == request.auth.uid;
+      allow create: if isAuthenticated() &&
+        request.resource.data.buyerId == request.auth.uid &&
+        isValidWishlistItem(request.resource.data, wishlistId);
+      allow update: if false;
+      allow delete: if isAuthenticated() && resource.data.buyerId == request.auth.uid;
+    }
+
+    // 14. addresses (user owner read/write own)
+    match /addresses/{addressId} {
+      allow read: if isAuthenticated() && resource.data.userId == request.auth.uid;
+      allow create: if isAuthenticated() &&
+        request.resource.data.userId == request.auth.uid &&
+        isValidAddress(request.resource.data, addressId);
+      allow update: if isAuthenticated() &&
+        resource.data.userId == request.auth.uid &&
+        isValidAddress(request.resource.data, addressId) &&
+        areImmutableFieldsUnchanged(['id', 'userId', 'createdAt']);
+      allow delete: if isAuthenticated() && resource.data.userId == request.auth.uid;
+    }
+
+    // 15. rfqs (buyer owner & target seller & admin read; buyer creates; status updates via Cloud Functions)
+    match /rfqs/{rfqId} {
+      allow read: if isOwner(resource.data.buyerId) ||
+        isSellerOwner(resource.data.sellerId) ||
+        isAdmin();
+      allow create: if isAuthenticated() &&
+        request.resource.data.buyerId == request.auth.uid &&
+        request.resource.data.status == 'submitted' &&
+        isValidRfq(request.resource.data, rfqId);
+      allow update, delete: if false;
+    }
+
+    // 16. quotations (buyer & seller involved & admin read; seller creates/revises; acceptance via Cloud Functions)
+    match /quotations/{quotationId} {
+      allow read: if isOwner(resource.data.buyerId) ||
+        isSellerOwner(resource.data.sellerId) ||
+        isAdmin();
+      allow create: if isSellerOwner(request.resource.data.sellerId) &&
+        request.resource.data.status == 'sent' &&
+        !('acceptedAt' in request.resource.data) &&
+        !('resultingOrderId' in request.resource.data) &&
+        isValidQuotation(request.resource.data, quotationId);
+      allow update: if isSellerOwner(resource.data.sellerId) &&
+        resource.data.status in ['sent', 'revised'] &&
+        request.resource.data.status == 'revised' &&
+        areImmutableFieldsUnchanged([
+          'id', 'quotationNumber', 'rfqId', 'buyerId', 'sellerId',
+          'storeId', 'productId', 'acceptedAt', 'resultingOrderId', 'createdAt'
+        ]) &&
+        isValidQuotation(request.resource.data, quotationId);
+      allow delete: if false;
+    }
+
+    // 17. orders (parent orders: buyer owner & admins read; writes via Cloud Functions ONLY)
+    match /orders/{orderId} {
+      allow read: if isOwner(resource.data.buyerId) || isAdmin();
+      allow write: if false;
+    }
+
+    // 18. vendorOrders (buyer owner, target seller owner, & admins read; writes via Cloud Functions ONLY)
+    match /vendorOrders/{vendorOrderId} {
+      allow read: if isOwner(resource.data.buyerId) ||
+        isSellerOwner(resource.data.sellerId) ||
+        isAdmin();
+      allow write: if false;
+    }
+
+    // 19. invoices (buyer owner, target seller owner, & admins read; writes via Cloud Functions ONLY)
+    match /invoices/{invoiceId} {
+      allow read: if isOwner(resource.data.buyerId) ||
+        isSellerOwner(resource.data.sellerId) ||
+        isAdmin();
+      allow write: if false;
+    }
+
+    // 20. shipments (buyer owner, target seller owner, & admins read; writes via Cloud Functions ONLY)
+    match /shipments/{shipmentId} {
+      allow read: if isOwner(resource.data.buyerId) ||
+        isSellerOwner(resource.data.sellerId) ||
+        isAdmin();
+      allow write: if false;
+    }
+
+    // 21. payments (buyer owner, target seller owner, & admins read; writes via Cloud Functions ONLY)
+    match /payments/{paymentId} {
+      allow read: if isOwner(resource.data.buyerId) ||
+        ('sellerId' in resource.data && isSellerOwner(resource.data.sellerId)) ||
+        isAdmin();
+      allow write: if false;
+    }
+
+    // 22. reviews (public read for published; buyer creates for delivered order; admin moderates)
+    match /reviews/{reviewId} {
+      allow read: if resource.data.status == 'published' ||
+        isOwner(resource.data.buyerId) ||
+        isSellerOwner(resource.data.sellerId) ||
+        isAdmin();
+      allow create: if isAuthenticated() &&
+        request.resource.data.buyerId == request.auth.uid &&
+        request.resource.data.status == 'published' &&
+        isValidReview(request.resource.data, reviewId) &&
+        exists(/databases/$(database)/documents/vendorOrders/$(request.resource.data.vendorOrderId)) &&
+        get(/databases/$(database)/documents/vendorOrders/$(request.resource.data.vendorOrderId)).data.buyerId == request.auth.uid &&
+        get(/databases/$(database)/documents/vendorOrders/$(request.resource.data.vendorOrderId)).data.sellerId == request.resource.data.sellerId &&
+        get(/databases/$(database)/documents/vendorOrders/$(request.resource.data.vendorOrderId)).data.storeId == request.resource.data.storeId &&
+        get(/databases/$(database)/documents/vendorOrders/$(request.resource.data.vendorOrderId)).data.orderStatus == 'delivered';
+      allow update: if hasAdminRole(['super_admin', 'operations_admin', 'catalogue_admin']) &&
+        isValidReview(request.resource.data, reviewId) &&
+        areImmutableFieldsUnchanged([
+          'id', 'buyerId', 'sellerId', 'storeId', 'productId',
+          'vendorOrderId', 'rating', 'comment', 'createdAt'
+        ]);
+      allow delete: if isSuperAdmin();
+    }
+
+    // 23. notifications (recipient user reads & marks isRead only; creation via Cloud Functions)
+    match /notifications/{notificationId} {
+      allow read: if isOwner(resource.data.recipientUid) || isAdmin();
+      allow create, delete: if false;
+      allow update: if isOwner(resource.data.recipientUid) &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isRead']) &&
+        request.resource.data.isRead is bool;
+    }
+
+    // 24. banners (public read for active banners; admin write)
+    match /banners/{bannerId} {
+      allow read: if resource.data.isActive == true || isAdmin();
+      allow create: if hasAdminRole(['super_admin', 'operations_admin', 'catalogue_admin']) &&
+        isValidBanner(request.resource.data, bannerId);
+      allow update: if hasAdminRole(['super_admin', 'operations_admin', 'catalogue_admin']) &&
+        isValidBanner(request.resource.data, bannerId) &&
+        areImmutableFieldsUnchanged(['id', 'createdAt']);
+      allow delete: if hasAdminRole(['super_admin', 'operations_admin', 'catalogue_admin']);
+    }
+
+    // 25. coupons (authenticated read; admin write)
+    match /coupons/{couponId} {
+      allow read: if (isAuthenticated() && resource.data.isActive == true) || isAdmin();
+      allow create: if hasAdminRole(['super_admin', 'operations_admin', 'finance_admin']) &&
+        isValidCoupon(request.resource.data, couponId);
+      allow update: if hasAdminRole(['super_admin', 'operations_admin', 'finance_admin']) &&
+        isValidCoupon(request.resource.data, couponId) &&
+        areImmutableFieldsUnchanged(['id', 'createdAt']);
+      allow delete: if hasAdminRole(['super_admin', 'operations_admin', 'finance_admin']);
+    }
+
+    // 26. appSettings (public read; super_admin write)
+    match /appSettings/{settingId} {
+      allow read: if true;
+      allow create: if isSuperAdmin() &&
+        isValidAppSettings(request.resource.data, settingId);
+      allow update: if isSuperAdmin() &&
+        isValidAppSettings(request.resource.data, settingId) &&
+        areImmutableFieldsUnchanged(['id']);
+      allow delete: if false;
+    }
+
+    // 27. adminUsers (admin read; super_admin write)
+    match /adminUsers/{adminUid} {
+      allow read: if isAdmin();
+      allow create: if isSuperAdmin() &&
+        isValidAdminUser(request.resource.data, adminUid);
+      allow update: if isSuperAdmin() &&
+        isValidAdminUser(request.resource.data, adminUid) &&
+        areImmutableFieldsUnchanged(['uid', 'createdAt']);
+      allow delete: if isSuperAdmin();
+    }
+
+    // 28. auditLogs (admin read; Cloud Functions write-only; immutable from clients)
+    match /auditLogs/{logId} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
+    // Default deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
