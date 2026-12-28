@@ -1,0 +1,433 @@
+@import "tailwindcss";
+
+/* ──────────────────────────────────────────────────────────────
+   DOODERA — STRICT TONAL COLOR SYSTEM
+   Derived exclusively from Deep Olive (#3E4A3F) & Champagne Beige (#E6D8C3)
+   ────────────────────────────────────────────────────────────── */
+:root {
+  color-scheme: dark;
+
+  --olive-abyss: #1b221c;
+  --olive-void: #232b24;
+  --olive-dark: #2c352d;
+  --olive-base: #3e4a3f;       /* Exact Reference: Deep Olive */
+  --olive-elevated: #49574a;
+  --olive-mist: #6d796c;
+
+  --champagne-muted: #9f927f;
+  --champagne-deep: #c7b69e;
+  --champagne-base: #e6d8c3;   /* Exact Reference: Champagne Beige */
+  --champagne-silk: #eee3d2;
+  --champagne-light: #f6efe4;
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Native browser accent theming */
+  accent-color: var(--champagne-base);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--olive-void);
+    color: var(--champagne-base);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--olive-void);
+  }
+
+  /* Accessible custom focus rings */
+  :focus-visible {
+    outline: 2px solid var(--champagne-base);
+    outline-offset: 3px;
+  }
+
+  /* Themed scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--olive-abyss);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in oklab, var(--champagne-base) 30%, var(--olive-base));
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in oklab, var(--champagne-base) 55%, var(--olive-base));
+  }
+}
+
+.font-serif-luxury {
+  font-family: var(--font-serif);
+}
+
+.font-display-luxury {
+  font-family: var(--font-display);
+}
+
+/* ── Atmospheric Fine Film Grain Overlay ── */
+.film-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* ── Subtle Metallic Champagne Text Gradient ── */
+.text-champagne-metallic {
+  background: linear-gradient(
+    115deg,
+    var(--champagne-deep) 0%,
+    var(--champagne-light) 38%,
+    var(--champagne-base) 62%,
+    var(--champagne-deep) 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: champagneShimmer 8s ease-in-out infinite;
+}
+
+.text-olive-metallic {
+  background: linear-gradient(
+    115deg,
+    var(--olive-abyss) 0%,
+    var(--olive-base) 45%,
+    var(--olive-elevated) 72%,
+    var(--olive-dark) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes champagneShimmer {
+  0%, 100% {
+    background-position: 0% center;
+  }
+  50% {
+    background-position: 100% center;
+  }
+}
+
+/* ── Kinetic Marquee ── */
+@keyframes marqueeScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* ── Orbital Ring Float & Spin ── */
+@keyframes slowFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(0.6deg);
+  }
+}
+
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-slow-float {
+  animation: slowFloat 9s ease-in-out infinite;
+}
+
+.animate-orbit-slow {
+  animation: orbitSpin 42s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbitSpinReverse 56s linear infinite;
+}
+
+/* ── Hero Entrance Choreography ── */
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-rise {
+  animation: heroRise 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ── SVG Monogram Stroke Draw ── */
+@keyframes drawStroke {
+  from {
+    stroke-dashoffset: 320;
+    opacity: 0.2;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+.monogram-draw {
+  stroke-dasharray: 320;
+  animation: drawStroke 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ── Scroll-Driven Progress Indicator & Parallax (Progressive Enhancement) ── */
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  @keyframes scaleProgress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  .scroll-progress-bar {
+    transform-origin: left center;
+    animation: scaleProgress linear both;
+    animation-timeline: scroll(root block);
+  }
+
+  @keyframes parallaxDepth {
+    from {
+      transform: translateY(44px) scale(1.03);
+    }
+    to {
+      transform: translateY(-44px) scale(1);
+    }
+  }
+
+  .scroll-parallax-media {
+    animation: parallaxDepth linear both;
+    animation-timeline: view();
+    animation-range: entry 0% exit 100%;
+  }
+
+  @keyframes revealUp {
+    from {
+      opacity: 0;
+      transform: translateY(34px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .scroll-reveal {
+    animation: revealUp linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 36%;
+  }
+}
+
+/* Fallback class toggled via IntersectionObserver when scroll-driven animations unsupported */
+.reveal-fallback {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-fallback.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── 3D Perspective Utility ── */
+.perspective-stage {
+  perspective: 1400px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* ── Frosted Smoked Glass Surfaces ── */
+.glass-olive {
+  background: color-mix(in oklab, var(--olive-dark) 62%, transparent);
+  backdrop-filter: blur(20px) saturate(115%);
+  -webkit-backdrop-filter: blur(20px) saturate(115%);
+  border: 1px solid color-mix(in oklab, var(--champagne-base) 20%, transparent);
+}
+
+.glass-champagne {
+  background: color-mix(in oklab, var(--champagne-silk) 68%, transparent);
+  backdrop-filter: blur(18px) saturate(115%);
+  -webkit-backdrop-filter: blur(18px) saturate(115%);
+  border: 1px solid color-mix(in oklab, var(--olive-base) 18%, transparent);
+}
+
+/* ── Native Modal <dialog> Styling & Scroll Containment ── */
+dialog.doodera-dialog {
+  padding: 0;
+  border: none;
+  background: transparent;
+  max-width: min(92vw, 960px);
+  width: 100%;
+  max-height: 90vh;
+  margin: auto;
+  overflow: auto;
+  opacity: 0;
+  transform: scale(0.94) translateY(18px);
+  transition:
+    opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    overlay 0.38s allow-discrete,
+    display 0.38s allow-discrete;
+}
+
+dialog.doodera-dialog[open] {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+@starting-style {
+  dialog.doodera-dialog[open] {
+    opacity: 0;
+    transform: scale(0.94) translateY(18px);
+  }
+}
+
+dialog.doodera-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.doodera-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: color-mix(in oklab, var(--olive-abyss) 78%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  transition:
+    opacity 0.35s ease,
+    overlay 0.35s allow-discrete,
+    display 0.35s allow-discrete;
+}
+
+dialog.doodera-dialog[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  dialog.doodera-dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+/* ── Native Accessible FAQ Accordion Styling & Progressive Animation ── */
+.doodera-faq-summary {
+  list-style: none;
+}
+
+.doodera-faq-summary::-webkit-details-marker {
+  display: none;
+}
+
+.doodera-faq-summary::before {
+  content: "";
+  inline-size: 1rem;
+  block-size: 1rem;
+  flex-shrink: 0;
+  background-color: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+  rotate: -90deg;
+}
+
+details[open] > .doodera-faq-summary::before {
+  rotate: 0deg;
+}
+
+details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .doodera-faq-summary::before {
+    transition: rotate 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  details::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.32s;
+    transition-timing-function: ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+}
+
+/* ── Reduced Motion Safety ── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-slow-float,
+  .animate-orbit-slow,
+  .animate-orbit-reverse,
+  .text-champagne-metallic,
+  .hero-rise,
+  .monogram-draw,
+  .scroll-parallax-media,
+  .scroll-reveal,
+  .scroll-progress-bar {
+    animation: none !important;
+    transition: none !important;
+  }
+  .reveal-fallback {
+    opacity: 1;
+    transform: none;
+  }
+}
