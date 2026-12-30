@@ -72,8 +72,8 @@ export function ArtifactInspectorModal({
         <div
           className={`relative grid grid-cols-1 md:grid-cols-12 rounded-3xl overflow-hidden border shadow-2xl transition-colors duration-500 ${
             isLight
-              ? 'bg-[#E6D8C3] text-[#232B24] border-[#3E4A3F]/20'
-              : 'bg-[#232B24] text-[#E6D8C3] border-[#E6D8C3]/20'
+              ? 'bg-[#EEF5FB] text-[#072766] border-[#0B3B91]/20'
+              : 'bg-[#072766] text-[#EEF5FB] border-[#EEF5FB]/20'
           }`}
         >
           {/* Close button always visible */}
@@ -83,15 +83,15 @@ export function ArtifactInspectorModal({
             aria-label="Close artifact preview"
             className={`absolute top-4 right-4 z-20 h-10 w-10 rounded-full flex items-center justify-center border transition cursor-pointer ${
               isLight
-                ? 'border-[#3E4A3F]/25 bg-[#E6D8C3]/80 text-[#232B24] hover:bg-[#3E4A3F] hover:text-[#E6D8C3]'
-                : 'border-[#E6D8C3]/25 bg-[#232B24]/75 text-[#E6D8C3] hover:bg-[#E6D8C3] hover:text-[#232B24]'
+                ? 'border-[#0B3B91]/25 bg-[#EEF5FB]/80 text-[#072766] hover:bg-[#0B3B91] hover:text-[#EEF5FB]'
+                : 'border-[#EEF5FB]/25 bg-[#072766]/75 text-[#EEF5FB] hover:bg-[#EEF5FB] hover:text-[#072766]'
             }`}
           >
             <X className="h-4 w-4" />
           </button>
 
           {/* Visual Stage */}
-          <div className="md:col-span-6 relative bg-[#2A332B] min-h-[320px] md:min-h-[500px] overflow-hidden">
+          <div className="md:col-span-6 relative bg-[#093282] min-h-[320px] md:min-h-[500px] overflow-hidden">
             <img
               src={artifact.image}
               alt={artifact.alt}
@@ -99,9 +99,9 @@ export function ArtifactInspectorModal({
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1B221C]/65 via-transparent to-transparent"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#041536]/65 via-transparent to-transparent"
             />
-            <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between text-[11px] uppercase tracking-[0.26em] text-[#E6D8C3]/85">
+            <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between text-[11px] uppercase tracking-[0.26em] text-[#EEF5FB]/85">
               <span>{artifact.edition}</span>
               <span>Artifact {artifact.index}</span>
             </div>
@@ -112,7 +112,7 @@ export function ArtifactInspectorModal({
             <div>
               <p
                 className={`text-[11px] uppercase tracking-[0.34em] font-medium ${
-                  isLight ? 'text-[#3E4A3F]' : 'text-[#C7B69E]'
+                  isLight ? 'text-[#0B3B91]' : 'text-[#9DD6D0]'
                 }`}
               >
                 {artifact.subtitle}
@@ -125,7 +125,7 @@ export function ArtifactInspectorModal({
               </h3>
               <p
                 className={`mt-4 text-sm leading-relaxed ${
-                  isLight ? 'text-[#2C352D]' : 'text-[#E6D8C3]/80'
+                  isLight ? 'text-[#0A3587]' : 'text-[#EEF5FB]/80'
                 }`}
               >
                 {artifact.summary}
@@ -135,7 +135,7 @@ export function ArtifactInspectorModal({
               <div className="mt-6">
                 <p
                   className={`text-[10px] uppercase tracking-[0.3em] font-medium mb-2.5 ${
-                    isLight ? 'text-[#3E4A3F]/80' : 'text-[#C7B69E]/80'
+                    isLight ? 'text-[#0B3B91]/80' : 'text-[#9DD6D0]/80'
                   }`}
                 >
                   Inspect Surface Tone
@@ -146,11 +146,11 @@ export function ArtifactInspectorModal({
                     onClick={() => setSurface('olive')}
                     className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] font-medium tracking-wider transition cursor-pointer ${
                       surface === 'olive'
-                        ? 'bg-[#3E4A3F] text-[#E6D8C3]'
+                        ? 'bg-[#0B3B91] text-[#EEF5FB]'
                         : 'opacity-70 hover:opacity-100'
                     }`}
                   >
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#3E4A3F] ring-1 ring-[#E6D8C3]/60" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#0B3B91] ring-1 ring-[#EEF5FB]/60" />
                     Deep Olive
                   </button>
                   <button
@@ -158,11 +158,11 @@ export function ArtifactInspectorModal({
                     onClick={() => setSurface('champagne')}
                     className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] font-medium tracking-wider transition cursor-pointer ${
                       surface === 'champagne'
-                        ? 'bg-[#232B24] text-[#E6D8C3]'
+                        ? 'bg-[#072766] text-[#EEF5FB]'
                         : 'opacity-70 hover:opacity-100'
                     }`}
                   >
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#E6D8C3] ring-1 ring-[#3E4A3F]/50" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#EEF5FB] ring-1 ring-[#0B3B91]/50" />
                     Champagne
                   </button>
                 </div>
@@ -171,7 +171,7 @@ export function ArtifactInspectorModal({
               {/* Specifications */}
               <dl
                 className={`mt-6 divide-y text-xs ${
-                  isLight ? 'divide-[#3E4A3F]/15' : 'divide-[#E6D8C3]/15'
+                  isLight ? 'divide-[#0B3B91]/15' : 'divide-[#EEF5FB]/15'
                 }`}
               >
                 <div className="py-3 flex justify-between gap-4">
@@ -191,8 +191,8 @@ export function ArtifactInspectorModal({
               <blockquote
                 className={`mt-5 pl-4 border-l text-sm font-serif-luxury italic leading-relaxed ${
                   isLight
-                    ? 'border-[#3E4A3F]/40 text-[#232B24]/85'
-                    : 'border-[#E6D8C3]/40 text-[#E6D8C3]/80'
+                    ? 'border-[#0B3B91]/40 text-[#072766]/85'
+                    : 'border-[#EEF5FB]/40 text-[#EEF5FB]/80'
                 }`}
               >
                 “{artifact.philosophy}”
@@ -208,8 +208,8 @@ export function ArtifactInspectorModal({
               }}
               className={`w-full inline-flex items-center justify-center gap-2 rounded-full py-3.5 px-6 text-xs font-medium uppercase tracking-[0.28em] transition cursor-pointer ${
                 isLight
-                  ? 'bg-[#232B24] text-[#E6D8C3] hover:bg-[#3E4A3F]'
-                  : 'bg-[#E6D8C3] text-[#232B24] hover:bg-[#F6EFE4]'
+                  ? 'bg-[#072766] text-[#EEF5FB] hover:bg-[#0B3B91]'
+                  : 'bg-[#EEF5FB] text-[#072766] hover:bg-[#FFFFFF]'
               }`}
             >
               Request Private Viewing

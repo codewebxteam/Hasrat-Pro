@@ -19,8 +19,8 @@ const SIZE_MAP = {
 /**
  * Bespoke sculptural geometric monogram & wordmark for DOODERA.
  * Matches the interlocking chamfered double-D sculptural emblem rendered in 3D,
- * engineered for crystal precision on both Deep Olive (#3E4A3F) and
- * Champagne Beige (#E6D8C3) backgrounds.
+ * engineered for crystal precision on both Deep Olive (#0B3B91) and
+ * Champagne Beige (#EEF5FB) backgrounds.
  */
 export function DooderaLogo({
   variant = 'light',
@@ -54,35 +54,35 @@ export function DooderaLogo({
           {isLight ? (
             <>
               <linearGradient id={gradA} x1="8" y1="8" x2="48" y2="56" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#F6EFE4" />
-                <stop offset="48%" stopColor="#E6D8C3" />
-                <stop offset="100%" stopColor="#B8A68D" />
+                <stop offset="0%" stopColor="#65E6D8" />
+                <stop offset="52%" stopColor="#00A896" />
+                <stop offset="100%" stopColor="#0B7A70" />
               </linearGradient>
               <linearGradient id={gradB} x1="72" y1="8" x2="32" y2="56" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#E6D8C3" />
-                <stop offset="55%" stopColor="#C7B69E" />
-                <stop offset="100%" stopColor="#F6EFE4" />
+                <stop offset="0%" stopColor="#FFFFFF" />
+                <stop offset="55%" stopColor="#E8F0FC" />
+                <stop offset="100%" stopColor="#CFE1F2" />
               </linearGradient>
               <linearGradient id={gradBevel} x1="40" y1="10" x2="40" y2="54" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#F6EFE4" stopOpacity="0.95" />
-                <stop offset="100%" stopColor="#9F927F" stopOpacity="0.55" />
+                <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.96" />
+                <stop offset="100%" stopColor="#9DD6D0" stopOpacity="0.72" />
               </linearGradient>
             </>
           ) : (
             <>
               <linearGradient id={gradA} x1="8" y1="8" x2="48" y2="56" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#1B221C" />
-                <stop offset="50%" stopColor="#3E4A3F" />
-                <stop offset="100%" stopColor="#2C352D" />
+                <stop offset="0%" stopColor="#00A896" />
+                <stop offset="52%" stopColor="#00897B" />
+                <stop offset="100%" stopColor="#0B3B91" />
               </linearGradient>
               <linearGradient id={gradB} x1="72" y1="8" x2="32" y2="56" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#3E4A3F" />
-                <stop offset="55%" stopColor="#4E5C4F" />
-                <stop offset="100%" stopColor="#232B24" />
+                <stop offset="0%" stopColor="#0B3B91" />
+                <stop offset="55%" stopColor="#072766" />
+                <stop offset="100%" stopColor="#041536" />
               </linearGradient>
               <linearGradient id={gradBevel} x1="40" y1="10" x2="40" y2="54" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#232B24" stopOpacity="0.95" />
-                <stop offset="100%" stopColor="#49574A" stopOpacity="0.65" />
+                <stop offset="0%" stopColor="#0B3B91" stopOpacity="0.96" />
+                <stop offset="100%" stopColor="#00A896" stopOpacity="0.8" />
               </linearGradient>
             </>
           )}
@@ -129,7 +129,7 @@ export function DooderaLogo({
         <span className="flex flex-col leading-none">
           <span
             className={`font-display-luxury font-medium uppercase ${dims.text} ${
-              isLight ? 'text-[#E6D8C3]' : 'text-[#232B24]'
+              isLight ? 'text-[#EEF5FB]' : 'text-[#072766]'
             }`}
           >
             Doodera
@@ -137,7 +137,7 @@ export function DooderaLogo({
           {showTagline && (
             <span
               className={`mt-1.5 text-[9px] uppercase tracking-[0.44em] font-medium ${
-                isLight ? 'text-[#C7B69E]' : 'text-[#3E4A3F]/85'
+                isLight ? 'text-[#9DD6D0]' : 'text-[#0B3B91]/85'
               }`}
             >
               Sculpted Futurism

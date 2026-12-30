@@ -41,7 +41,7 @@ export function Navbar({ tone, onDownloadClick }: NavbarProps) {
           className={`mx-auto max-w-7xl flex items-center justify-between gap-2 rounded-full transition-all duration-500 ${
             scrolled
               ? isLightSurface
-                ? 'glass-champagne px-3.5 sm:px-5 py-2 shadow-[0_12px_40px_rgba(35,43,36,0.12)]'
+                ? 'glass-champagne px-3.5 sm:px-5 py-2 shadow-[0_12px_40px_rgba(7,39,102,0.12)]'
                 : 'glass-olive px-3.5 sm:px-5 py-2 shadow-[0_12px_40px_rgba(0,0,0,0.28)]'
               : 'px-1.5 sm:px-2 py-1'
           }`}
@@ -56,7 +56,7 @@ export function Navbar({ tone, onDownloadClick }: NavbarProps) {
                 key={link.href}
                 href={link.href}
                 className={`text-[11px] uppercase tracking-[0.22em] font-medium transition-opacity duration-300 opacity-75 hover:opacity-100 whitespace-nowrap ${
-                  isLightSurface ? 'text-[#232B24]' : 'text-[#E6D8C3]'
+                  isLightSurface ? 'text-[#072766]' : 'text-[#EEF5FB]'
                 }`}
               >
                 {link.label}
@@ -89,8 +89,8 @@ export function Navbar({ tone, onDownloadClick }: NavbarProps) {
               aria-label="Open navigation menu"
               className={`lg:hidden h-8 w-8 sm:h-9 sm:w-9 rounded-full flex items-center justify-center border transition cursor-pointer shrink-0 ${
                 isLightSurface
-                  ? 'border-[#3E4A3F]/25 text-[#232B24]'
-                  : 'border-[#E6D8C3]/25 text-[#E6D8C3]'
+                  ? 'border-[#0B3B91]/25 text-[#072766]'
+                  : 'border-[#EEF5FB]/25 text-[#EEF5FB]'
               }`}
             >
               <Menu className="h-4 w-4" />
@@ -101,20 +101,20 @@ export function Navbar({ tone, onDownloadClick }: NavbarProps) {
         {/* Hairline Scroll Progress Bar */}
         <div
           aria-hidden="true"
-          className="scroll-progress-bar fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#3E4A3F] via-[#E6D8C3] to-[#C7B69E] z-[65]"
+          className="scroll-progress-bar fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#0B3B91] via-[#00A896] to-[#E8F0FC] z-[65]"
         />
       </header>
 
       {/* Mobile Fullscreen Navigation Drawer */}
       {menuOpen && (
-        <div className="fixed inset-0 z-[80] bg-[#1B221C]/98 backdrop-blur-xl flex flex-col justify-between p-7 text-[#E6D8C3]">
+        <div className="fixed inset-0 z-[80] bg-[#041536]/98 backdrop-blur-xl flex flex-col justify-between p-7 text-[#EEF5FB]">
           <div className="flex items-center justify-between">
             <DooderaLogo variant="light" size="sm" />
             <button
               type="button"
               onClick={() => setMenuOpen(false)}
               aria-label="Close navigation menu"
-              className="h-10 w-10 rounded-full border border-[#E6D8C3]/30 flex items-center justify-center cursor-pointer"
+              className="h-10 w-10 rounded-full border border-[#EEF5FB]/30 flex items-center justify-center cursor-pointer"
             >
               <X className="h-4 w-4" />
             </button>
@@ -126,10 +126,10 @@ export function Navbar({ tone, onDownloadClick }: NavbarProps) {
                 key={link.href}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className="flex items-baseline justify-between border-b border-[#E6D8C3]/15 pb-3.5 font-serif-luxury text-3xl font-light tracking-wide hover:text-[#F6EFE4]"
+                className="flex items-baseline justify-between border-b border-[#EEF5FB]/15 pb-3.5 font-serif-luxury text-3xl font-light tracking-wide hover:text-[#FFFFFF]"
               >
                 <span>{link.label}</span>
-                <span className="font-sans text-xs tracking-[0.26em] text-[#C7B69E]">
+                <span className="font-sans text-xs tracking-[0.26em] text-[#9DD6D0]">
                   0{idx + 1}
                 </span>
               </a>
@@ -146,7 +146,7 @@ export function Navbar({ tone, onDownloadClick }: NavbarProps) {
               }}
               className="w-full justify-center"
             />
-            <p className="text-center text-[11px] tracking-[0.18em] text-[#C7B69E]/80">
+            <p className="text-center text-[11px] tracking-[0.18em] text-[#9DD6D0]/80">
               Doodera — Doctors, Property, Contractors & Wholesale
             </p>
           </div>

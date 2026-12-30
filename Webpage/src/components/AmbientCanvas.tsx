@@ -6,7 +6,7 @@ interface AmbientCanvasProps {
 
 /**
  * Lightweight 60fps ambient dust & volumetric champagne rim-light field.
- * Strictly monochromatic using Champagne Beige (#E6D8C3) particles over Deep Olive.
+ * Strictly monochromatic using Champagne Beige (#EEF5FB) particles over Deep Olive.
  */
 export function AmbientCanvas({ className = '' }: AmbientCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -85,9 +85,9 @@ export function AmbientCanvas({ className = '' }: AmbientCanvasProps) {
       const gx = width * (0.28 + smoothX * 0.44);
       const gy = height * (0.25 + smoothY * 0.42);
       const glow = ctx.createRadialGradient(gx, gy, 0, gx, gy, Math.max(width, height) * 0.45);
-      glow.addColorStop(0, 'rgba(230, 216, 195, 0.09)');
-      glow.addColorStop(0.5, 'rgba(62, 74, 63, 0.06)');
-      glow.addColorStop(1, 'rgba(35, 43, 36, 0)');
+      glow.addColorStop(0, 'rgba(238, 245, 251, 0.09)');
+      glow.addColorStop(0.5, 'rgba(0, 168, 150, 0.06)');
+      glow.addColorStop(1, 'rgba(7, 39, 102, 0)');
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, width, height);
 
@@ -107,7 +107,7 @@ export function AmbientCanvas({ className = '' }: AmbientCanvasProps) {
 
         ctx.beginPath();
         ctx.arc(m.x + ox * m.depth, m.y + oy * m.depth, m.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(230, 216, 195, ${m.alpha})`;
+        ctx.fillStyle = `rgba(238, 245, 251, ${m.alpha})`;
         ctx.fill();
       }
 

@@ -1,24 +1,24 @@
 @import "tailwindcss";
 
 /* ──────────────────────────────────────────────────────────────
-   DOODERA — STRICT TONAL COLOR SYSTEM
-   Derived exclusively from Deep Olive (#3E4A3F) & Champagne Beige (#E6D8C3)
+   DOODERA — ROYAL BLUE & TEAL COLOR SYSTEM
+   Matched to the mobile app theme (#0B3B91, #072766, #00A896, #EEF5FB)
    ────────────────────────────────────────────────────────────── */
 :root {
   color-scheme: dark;
 
-  --olive-abyss: #1b221c;
-  --olive-void: #232b24;
-  --olive-dark: #2c352d;
-  --olive-base: #3e4a3f;       /* Exact Reference: Deep Olive */
-  --olive-elevated: #49574a;
-  --olive-mist: #6d796c;
+  --olive-abyss: #041536;
+  --olive-void: #072766;
+  --olive-dark: #0A3587;
+  --olive-base: #0B3B91;       /* App Theme: Royal Blue */
+  --olive-elevated: #124BA8;
+  --olive-mist: #475569;
 
-  --champagne-muted: #9f927f;
-  --champagne-deep: #c7b69e;
-  --champagne-base: #e6d8c3;   /* Exact Reference: Champagne Beige */
-  --champagne-silk: #eee3d2;
-  --champagne-light: #f6efe4;
+  --champagne-muted: #5FA8B8;
+  --champagne-deep: #00A896;   /* App Theme: Teal */
+  --champagne-base: #EEF5FB;   /* App Theme: Soft Ice Blue */
+  --champagne-silk: #E8F0FC;
+  --champagne-light: #FFFFFF;
 
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -84,14 +84,14 @@
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
 }
 
-/* ── Subtle Metallic Champagne Text Gradient ── */
+/* ── Subtle Royal Ice & Teal Metallic Text Gradient ── */
 .text-champagne-metallic {
   background: linear-gradient(
     115deg,
-    var(--champagne-deep) 0%,
-    var(--champagne-light) 38%,
-    var(--champagne-base) 62%,
-    var(--champagne-deep) 100%
+    #EEF5FB 0%,
+    #FFFFFF 36%,
+    #7DE3D8 66%,
+    #CFE1F2 100%
   );
   background-size: 220% auto;
   -webkit-background-clip: text;
@@ -103,10 +103,10 @@
 .text-olive-metallic {
   background: linear-gradient(
     115deg,
-    var(--olive-abyss) 0%,
-    var(--olive-base) 45%,
-    var(--olive-elevated) 72%,
-    var(--olive-dark) 100%
+    #041536 0%,
+    #0B3B91 48%,
+    #00A896 82%,
+    #072766 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
