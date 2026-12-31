@@ -69,17 +69,15 @@ import { FaqAccordion } from '@/components/FaqAccordion';
 import { AppPhonePreview } from '@/components/AppPhonePreview';
 
 const MARQUEE_PHRASES = [
-  'Hospital & Doctors',
-  'Property & Real Estate',
-  'Hotels & Stays',
-  'Interior & Civil Contractors',
-  'Dress & Fashion Manufacturers',
-  'Wholesale Hardware Manufacturers',
-  'Beauticians & Salons',
-  'Tailors & Boutiques',
-  'Furniture & Home Decor',
-  'Mustard Oil & Water Supplies',
-  'Retail Counters & Brand Partners',
+  'बिना लाइन डॉक्टर बुकिंग',
+  'RERA-Verified प्रॉपर्टी',
+  'होटल एवं स्टे',
+  'कॉन्ट्रैक्टर व इंटीरियर',
+  'थोक (Wholesale) फैक्ट्री रेट',
+  'हार्डवेयर एवं फर्नीचर मार्ट',
+  'ब्यूटी सैलून एवं बुटीक',
+  'सरसों तेल व शुद्ध पानी सप्लाई',
+  'रिटेल काउंटर व ब्रांड पार्टनर',
 ];
 
 const HERO_MODULE_CARDS = [
@@ -279,7 +277,7 @@ export default function App() {
                       <span className="absolute inline-flex h-full w-full rounded-full bg-[#00A896] opacity-75 animate-ping" />
                       <span className="relative inline-flex h-2 w-2 rounded-full bg-[#00A896]" />
                     </span>
-                    Doodera • 12+ Services
+                    Doodera • 12+ सेवाएं &amp; व्यापार
                   </div>
 
                   <h1
@@ -296,7 +294,7 @@ export default function App() {
                     className="hero-rise text-sm sm:text-base font-bold text-[#334155]"
                     style={{ animationDelay: '0.15s' }}
                   >
-                    Book • Consult • Shop • Sell under Doodera
+                    बुक करें • सलाह लें • खरीदें • Doodera के साथ बेचें
                   </p>
 
                   <div
@@ -310,7 +308,7 @@ export default function App() {
                       className="inline-flex items-center gap-2 rounded-full bg-[#00A896] px-5 py-3 text-xs font-extrabold tracking-wide text-[#FFFFFF] hover:bg-[#0B7A70] shadow-[0_8px_22px_rgba(0,168,150,0.28)] transition cursor-pointer"
                     >
                       <Award className="h-4 w-4" />
-                      Sell Under Our Brand
+                      ब्रांड पार्टनर बनें
                     </button>
                   </div>
 
@@ -320,9 +318,9 @@ export default function App() {
                     style={{ animationDelay: '0.28s' }}
                   >
                     {[
-                      { val: '12+', lbl: 'Categories', tone: 'text-[#0B3B91]' },
-                      { val: '0 Wait', lbl: 'OPD Tokens', tone: 'text-[#00A896]' },
-                      { val: 'Verified', lbl: 'Brand Seal', tone: 'text-[#16A34A]' },
+                      { val: '12+', lbl: 'व्यापार व सेवाएं', tone: 'text-[#0B3B91]' },
+                      { val: '0 Wait', lbl: 'सीधा OPD टोकन', tone: 'text-[#00A896]' },
+                      { val: 'Verified', lbl: 'भरोसेमंद ब्रांड', tone: 'text-[#16A34A]' },
                     ].map((m) => (
                       <div
                         key={m.lbl}
@@ -497,13 +495,12 @@ export default function App() {
                   </p>
                 </div>
                 <h2 className="mt-3 font-display-app text-[clamp(1.85rem,3.8vw,2.9rem)] font-extrabold leading-[1.1] text-[#0F172A]">
-                  Every service &amp; manufacturer{' '}
-                  <span className="text-[#0B3B91]">under one roof.</span>
+                  हर सेवा और व्यापार,{' '}
+                  <span className="text-[#0B3B91]">एक ही भरोसेमंद मंच पर।</span>
                 </h2>
                 <p className="mt-2.5 max-w-2xl text-sm sm:text-[15px] text-[#334155] leading-relaxed">
-                  Beyond our 4 flagship app tabs, Doodera connects hotels, hardware factories,
-                  beauticians, tailors &amp; boutiques, furniture makers, retail counters, and
-                  mustard oil &amp; water suppliers directly with customers.
+                  अस्पताल, प्रॉपर्टी, होटल, ठेकेदार, हार्डवेयर, फैशन, फर्नीचर, सैलून, बुटीक,
+                  दुकानदार और सरसों तेल व पानी सप्लाई — सभी 12+ व्यापार अब सीधे ग्राहकों से जुड़ें।
                 </p>
               </div>
               <button
@@ -693,8 +690,8 @@ export default function App() {
                     </p>
                   </div>
                   <h2 className="mt-3 font-display-app text-[clamp(1.9rem,4vw,3rem)] font-extrabold leading-[1.1] text-[#0F172A]">
-                    No waiting outside clinics.{' '}
-                    <span className="text-[#0B3B91]">Book with clarity.</span>
+                    क्लिनिक के बाहर इंतज़ार नहीं।{' '}
+                    <span className="text-[#0B3B91]">सीधे टोकन बुक करें।</span>
                   </h2>
                   <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-[#334155]">
                     Most people waste hours waiting at hospitals only to discover the doctor is on
@@ -828,8 +825,8 @@ export default function App() {
                     </p>
                   </div>
                   <h2 className="mt-3 font-display-app text-[clamp(1.9rem,4vw,3rem)] font-extrabold leading-[1.1] text-[#0F172A]">
-                    Verified homes &amp; plots.{' '}
-                    <span className="text-[#00A896]">Book visits directly.</span>
+                    पक्का भरोसा और RERA प्लॉट्स।{' '}
+                    <span className="text-[#00A896]">सीधा साइट विज़िट बुक करें।</span>
                   </h2>
                   <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-[#334155]">
                     Explore residential plots, 2 &amp; 3 BHK apartments, duplex villas, and commercial
@@ -1057,8 +1054,8 @@ export default function App() {
                   </p>
                 </div>
                 <h2 className="mt-3 font-display-app text-[clamp(1.9rem,4vw,3rem)] font-extrabold leading-[1.1] text-[#0F172A]">
-                  Build or renovate with{' '}
-                  <span className="text-[#0B3B91]">trusted experts.</span>
+                  ठेकेदार व इंटीरियर डिज़ाइनर से{' '}
+                  <span className="text-[#0B3B91]">सीधा और सही कोटेशन।</span>
                 </h2>
                 <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-[#334155]">
                   Check real contractor profiles before you call — see years of experience, number
@@ -1169,8 +1166,8 @@ export default function App() {
                     </p>
                   </div>
                   <h2 className="mt-3 font-display-app text-[clamp(1.9rem,4vw,3rem)] font-extrabold leading-[1.1] text-[#0F172A]">
-                    Direct thok market rates.{' '}
-                    <span className="text-[#00A896]">Straight from factories.</span>
+                    सीधे फैक्ट्री व थोक मंडी का रेट।{' '}
+                    <span className="text-[#00A896]">बिना बिचौलियों के।</span>
                   </h2>
                   <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-[#334155]">
                     Whether you run a retail shop or buy in bulk, browse verified manufacturers and
@@ -1315,15 +1312,14 @@ export default function App() {
                     Doodera Brand Partner Model (Like OYO for Hotels)
                   </div>
                   <h2 className="font-display-app text-[clamp(1.9rem,4vw,3.1rem)] font-extrabold leading-[1.1] text-[#FFFFFF]">
-                    Sell your products under the{' '}
-                    <span className="text-[#99F6E4]">Doodera brand</span> &amp; get direct sales.
+                    Doodera के नाम से अपना माल बेचें —{' '}
+                    <span className="text-[#99F6E4]">जैसे OYO ब्रांड से बिक्री।</span>
                   </h2>
                   <p className="text-sm sm:text-[15px] text-white/90 leading-relaxed max-w-2xl">
-                    Just like hotels put <strong>OYO&apos;s branding</strong> on their property to
-                    get instant customer trust and bookings, <strong>any business</strong> — whether
-                    mustard oil, water supplies, hotels, wholesale hardware, furniture, salons,
-                    boutiques, or retail counters — can adopt Doodera&apos;s identity, sell under
-                    our trusted name, and let Doodera drive customers &amp; sales straight to you.
+                    जैसे सारे होटल <strong>OYO की ब्रांडिंग</strong> रखकर उनके नाम पर बुकिंग और
+                    सेल्स लाते हैं, वैसे ही <strong>सरसों तेल, पानी सप्लाई, होटल, हार्डवेयर,
+                    फर्नीचर, सैलून, बुटीक या रिटेल काउंटर</strong> — कोई भी व्यापार Doodera की
+                    पहचान अपनाकर अपना माल बेच सकता है और सीधे ग्राहक ऑर्डर पा सकता है।
                   </p>
                   <div className="pt-2 flex flex-wrap items-center gap-3">
                     <button
@@ -1517,8 +1513,8 @@ export default function App() {
                     </p>
                   </div>
                   <h2 className="mt-3 font-display-app text-[clamp(1.9rem,4vw,3rem)] font-extrabold leading-[1.1] text-[#0F172A]">
-                    Five clean tabs.{' '}
-                    <span className="text-[#0B3B91]">Zero confusion.</span>
+                    पाँच आसान टैब।{' '}
+                    <span className="text-[#0B3B91]">कोई झंझट नहीं।</span>
                   </h2>
                   <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-[#334155]">
                     Anyone can pick up Doodera and use it effortlessly from the very first minute.
@@ -1688,11 +1684,11 @@ export default function App() {
                 Available on Android
               </p>
               <h2 className="mt-2 font-display-app text-3xl sm:text-5xl font-extrabold text-[#FFFFFF]">
-                Download Doodera today.
+                आज ही Doodera डाउनलोड करें।
               </h2>
               <p className="mt-2 text-sm text-white/85 max-w-lg">
-                Doctors, Properties, Contractors &amp; Wholesale Manufacturers — all ready inside one
-                easy-to-use app on Google Play Store.
+                डॉक्टर, प्रॉपर्टी, ठेकेदार, थोक मंडी और ब्रांड पार्टनरशिप — अब सब कुछ एक ही आसान
+                Google Play ऐप में उपलब्ध।
               </p>
             </div>
             <PlayStoreBadge
