@@ -14,6 +14,7 @@ const NAV_LINKS = [
   { label: 'Property', href: '#property' },
   { label: 'Contractors', href: '#contractors' },
   { label: 'Wholesale', href: '#wholesale' },
+  { label: 'Products', href: '#products' },
   { label: 'Brand Partner', href: '#brand-partner' },
   { label: 'FAQs', href: '#faqs' },
 ] as const;

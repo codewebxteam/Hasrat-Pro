@@ -65,6 +65,7 @@ import {
   WaveDivider,
 } from '@/components/SectionGraphics';
 import { PosterLightboxModal, type FranchisePreviewItem } from '@/components/PosterLightboxModal';
+import { ProductsShelf } from '@/components/ProductsShelf';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { AppPhonePreview } from '@/components/AppPhonePreview';
 
@@ -1296,6 +1297,11 @@ export default function App() {
         </section>
 
         {/* ══════════════════════════════════════════════════════
+            HORIZONTAL ICON PRODUCTS SHELF (BUY & SELL PRODUCTS)
+           ══════════════════════════════════════════════════════ */}
+        <ProductsShelf onBuyClick={openPlayModal} onSellClick={openPartnerModal} />
+
+        {/* ══════════════════════════════════════════════════════
             BRAND PARTNER — OYO-STYLE CO-BRANDING & SALES ENGINE
            ══════════════════════════════════════════════════════ */}
         <section
@@ -1734,6 +1740,7 @@ export default function App() {
               <a href="#property" className="hover:text-[#0B3B91] transition">Property</a>
               <a href="#contractors" className="hover:text-[#0B3B91] transition">Contractors</a>
               <a href="#wholesale" className="hover:text-[#0B3B91] transition">Wholesale</a>
+              <a href="#products" className="hover:text-[#0B3B91] transition">Products</a>
               <a href="#brand-partner" className="hover:text-[#0B3B91] transition">Brand Partner</a>
               <a href="#faqs" className="hover:text-[#0B3B91] transition">FAQs</a>
             </div>

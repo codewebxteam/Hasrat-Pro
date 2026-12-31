@@ -379,6 +379,25 @@ export const BRAND_PARTNER_STEPS = [
   },
 ] as const;
 
+export const SELLABLE_ICON_PRODUCTS = [
+  { id: 'mustard-oil', name: 'Mustard Oil', sub: 'सरसों का तेल', tag: 'Doodera Brand', image: '/images/products/mustard-oil.jpg' },
+  { id: 'water-cans', name: 'Water Cans', sub: '20L शुद्ध पानी', tag: 'Daily Supply', image: '/images/products/water-cans.jpg' },
+  { id: 'silk-sarees', name: 'Silk Sarees', sub: 'सूरत साड़ी', tag: 'Factory Rate', image: '/images/products/silk-sarees.jpg' },
+  { id: 'mens-shirts', name: 'Mens Shirts', sub: 'कॉटन शर्ट', tag: 'Thok Lot', image: '/images/products/mens-shirts.jpg' },
+  { id: 'denim-jeans', name: 'Denim Jeans', sub: 'टैंक रोड जींस', tag: 'MOQ Ready', image: '/images/products/denim-jeans.jpg' },
+  { id: 'kurtis-suits', name: 'Kurtis & Suits', sub: 'लेडीज़ कुर्ती', tag: 'Tiruppur Rate', image: '/images/products/kurtis-suits.jpg' },
+  { id: 'sports-shoes', name: 'Sports Shoes', sub: 'आगरा शूज़', tag: 'Carton Deal', image: '/images/products/sports-shoes.jpg' },
+  { id: 'door-hardware', name: 'Door Hardware', sub: 'लॉक व फिटिंग', tag: 'Wholesale', image: '/images/products/door-hardware.jpg' },
+  { id: 'sanitary-pipes', name: 'Pipes & Taps', sub: 'सैनिटरी आइटम', tag: 'Factory Rate', image: '/images/products/sanitary-pipes.jpg' },
+  { id: 'wooden-sofa', name: 'Wooden Sofa', sub: 'फर्नीचर सेट', tag: 'Showroom', image: '/images/products/wooden-sofa.jpg' },
+  { id: 'modular-kitchen', name: 'Kitchen Units', sub: 'मॉड्यूलर किचन', tag: 'Custom Fit', image: '/images/products/modular-kitchen.jpg' },
+  { id: 'beauty-kits', name: 'Beauty Kits', sub: 'सैलून प्रोडक्ट', tag: 'Verified', image: '/images/products/beauty-kits.jpg' },
+  { id: 'bridal-wear', name: 'Bridal Wear', sub: 'डिज़ाइनर लहंगा', tag: 'Boutique', image: '/images/products/bridal-wear.jpg' },
+  { id: 'led-lights', name: 'LED & Lights', sub: 'झूमर व लाइट्स', tag: 'Bulk Supply', image: '/images/products/led-lights.jpg' },
+  { id: 'spices-fmcg', name: 'Spices & Atta', sub: 'किराना व मसाले', tag: 'Retail Counter', image: '/images/products/spices-fmcg.jpg' },
+  { id: 'home-decor', name: 'Home Decor', sub: 'सजावट सामान', tag: 'Direct Buy', image: '/images/products/home-decor.jpg' },
+] as const;
+
 export const APP_TABS = [
   {
     name: 'Home',
