@@ -2,12 +2,8 @@ import { useState } from 'react';
 import { APP_FAQS } from '@/data/appContent';
 
 /**
- * Accessible FAQ Accordion built with native <details> / <summary>
- * following Modern Web Guidance:
- * - No heading elements inside <summary>
- * - Rotated chevron marker placed right beside label text for vertical scanning
- * - Smooth ::details-content transition via CSS interpolate-size progressive enhancement
- * - Synchronized Expand all / Collapse all control with aria-expanded
+ * Accessible FAQ Accordion styled in the mobile app's clean card surface theme:
+ * #F8FAFC page surface, #FFFFFF cards with #E8EFF7 borders, #0B3B91 & #00A896 accents.
  */
 export function FaqAccordion() {
   const [openMap, setOpenMap] = useState<Record<string, boolean>>({
@@ -28,21 +24,23 @@ export function FaqAccordion() {
   return (
     <section
       id="faqs"
-      data-nav-tone="light"
       aria-labelledby="faq-heading"
-      className="relative bg-[#EEF5FB] text-[#072766] py-24 md:py-32 px-6 md:px-10 border-t border-[#0B3B91]/15"
+      className="relative bg-[#F8FAFC] text-[#0F172A] py-20 md:py-28 px-5 sm:px-6 md:px-10 border-t border-[#E2E8F0]"
     >
       <div className="mx-auto max-w-4xl">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12 scroll-reveal">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10 scroll-reveal">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.36em] font-semibold text-[#0B3B91]">
-              Frequently Asked Questions
-            </p>
+            <div className="inline-flex items-center gap-2.5">
+              <span className="h-5 w-1 rounded-full bg-[#00A896]" aria-hidden="true" />
+              <p className="text-xs uppercase tracking-[0.18em] font-bold text-[#00A896]">
+                Frequently Asked Questions
+              </p>
+            </div>
             <h2
               id="faq-heading"
-              className="mt-4 font-serif-luxury text-[clamp(2.4rem,5vw,4.2rem)] font-light leading-[1.04] text-[#072766]"
+              className="mt-3 font-display-app text-[clamp(2rem,4.4vw,3.2rem)] font-extrabold leading-[1.08] text-[#0F172A]"
             >
-              Everything, <span className="italic">clarified.</span>
+              Everything, <span className="text-[#0B3B91]">clarified.</span>
             </h2>
           </div>
 
@@ -50,13 +48,13 @@ export function FaqAccordion() {
             type="button"
             onClick={toggleAll}
             aria-expanded={allExpanded}
-            className="self-start sm:self-auto rounded-full border border-[#0B3B91]/35 px-5 py-2 text-[11px] uppercase tracking-[0.24em] font-semibold text-[#072766] hover:bg-[#0B3B91] hover:text-[#EEF5FB] transition cursor-pointer"
+            className="self-start sm:self-auto rounded-full border border-[#CFE1F2] bg-[#FFFFFF] px-5 py-2.5 text-xs font-bold tracking-wide text-[#0B3B91] hover:bg-[#0B3B91] hover:text-[#FFFFFF] hover:border-[#0B3B91] shadow-xs transition cursor-pointer"
           >
             {allExpanded ? 'Collapse All' : 'Expand All'}
           </button>
         </div>
 
-        <div className="doodera-faq-list divide-y divide-[#0B3B91]/20 border-y border-[#0B3B91]/20">
+        <div className="space-y-3">
           {APP_FAQS.map((faq) => {
             const isOpen = Boolean(openMap[faq.id]);
             return (
@@ -69,17 +67,17 @@ export function FaqAccordion() {
                     prev[faq.id] === target.open ? prev : { ...prev, [faq.id]: target.open },
                   );
                 }}
-                className="group"
+                className="group rounded-2xl bg-[#FFFFFF] border border-[#E8EFF7] px-5 sm:px-6 shadow-[0_2px_10px_rgba(15,23,42,0.04)] open:border-[#CFE1F2] open:shadow-[0_8px_24px_rgba(11,59,145,0.07)] transition-all"
               >
-                <summary className="doodera-faq-summary py-6 flex items-center gap-4 text-left cursor-pointer focus-visible:outline-offset-2 rounded-lg">
-                  <span className="flex-1 font-serif-luxury text-xl sm:text-2xl font-medium text-[#072766] leading-snug">
+                <summary className="doodera-faq-summary py-5 flex items-center gap-3.5 text-left cursor-pointer focus-visible:outline-offset-2 rounded-lg">
+                  <span className="flex-1 font-display-app text-base sm:text-lg font-bold text-[#0F172A] leading-snug">
                     {faq.question}
                   </span>
-                  <span className="hidden sm:inline-block rounded-full border border-[#0B3B91]/25 px-3 py-1 text-[10px] font-sans uppercase tracking-[0.22em] text-[#0B3B91] shrink-0">
+                  <span className="hidden sm:inline-block rounded-full bg-[#E8F0FC] px-3 py-1 text-[11px] font-bold text-[#0B3B91] shrink-0">
                     {faq.category}
                   </span>
                 </summary>
-                <div className="pb-6 pl-7 pr-4 text-sm sm:text-[15px] leading-relaxed text-[#0B3B91]">
+                <div className="pb-5 pl-7 pr-2 text-sm leading-relaxed text-[#334155]">
                   {faq.answer}
                 </div>
               </details>

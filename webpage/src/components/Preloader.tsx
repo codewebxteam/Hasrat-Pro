@@ -6,8 +6,7 @@ interface PreloaderProps {
 }
 
 /**
- * Hypnotic architectural curtain preloader — draws the bespoke Doodera monogram
- * with liquid champagne shimmer before parting smoothly into the 3D hero stage.
+ * Clean light Royal Blue & Teal splash preloader matching the mobile app startup experience.
  */
 export function Preloader({ onComplete }: PreloaderProps) {
   const [exiting, setExiting] = useState(false);
@@ -19,8 +18,8 @@ export function Preloader({ onComplete }: PreloaderProps) {
       return;
     }
 
-    const t1 = window.setTimeout(() => setExiting(true), 1200);
-    const t2 = window.setTimeout(() => onComplete(), 1850);
+    const t1 = window.setTimeout(() => setExiting(true), 900);
+    const t2 = window.setTimeout(() => onComplete(), 1400);
 
     return () => {
       window.clearTimeout(t1);
@@ -32,32 +31,37 @@ export function Preloader({ onComplete }: PreloaderProps) {
     <div
       role="status"
       aria-label="Loading Doodera"
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#041536] transition-all duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] ${
-        exiting ? 'opacity-0 scale-105 pointer-events-none' : 'opacity-100 scale-100'
+      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#F8FAFC] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        exiting ? 'opacity-0 scale-[1.02] pointer-events-none' : 'opacity-100 scale-100'
       }`}
     >
+      {/* Top-right signature Teal + Royal Blue app wave */}
+      <svg
+        viewBox="0 0 220 110"
+        className="pointer-events-none absolute top-0 right-0 w-44 sm:w-56 h-auto"
+        aria-hidden="true"
+      >
+        <path d="M40,0 Q95,70 220,34 L220,0 Z" fill="#00A896" opacity="0.9" />
+        <path d="M108,0 Q142,72 220,96 L220,0 Z" fill="#0B3B91" />
+      </svg>
+
       <div className="relative flex flex-col items-center">
-        {/* Soft volumetric halo */}
         <div
           aria-hidden="true"
-          className="absolute -inset-24 rounded-full bg-[#0B3B91]/45 blur-3xl"
+          className="absolute -inset-20 rounded-full bg-[#EEF5FB] blur-2xl"
         />
 
         <div className="relative z-10 flex flex-col items-center">
-          <DooderaLogo variant="light" size="lg" showWordmark={false} animated />
-          <span className="mt-6 font-display-luxury text-sm tracking-[0.55em] uppercase text-[#EEF5FB]">
-            Doodera
-          </span>
-          <span className="mt-2 text-[10px] tracking-[0.4em] uppercase text-[#9DD6D0]/75">
-            Entering Atelier
+          <DooderaLogo variant="dark" size="lg" animated />
+          <span className="mt-4 text-xs font-bold tracking-[0.16em] uppercase text-[#00A896]">
+            Book • Consult • Shop • Grow
           </span>
 
-          {/* Precision champagne hairline progress */}
-          <div className="mt-7 h-[1px] w-44 overflow-hidden bg-[#EEF5FB]/15">
+          <div className="mt-6 h-1 w-44 overflow-hidden rounded-full bg-[#E2E8F0]">
             <div
-              className="h-full bg-gradient-to-r from-transparent via-[#EEF5FB] to-transparent transition-transform duration-1000 ease-out"
+              className="h-full rounded-full bg-gradient-to-r from-[#0B3B91] to-[#00A896] transition-transform duration-700 ease-out"
               style={{
-                transform: exiting ? 'translateX(100%)' : 'translateX(0%)',
+                transform: exiting ? 'translateX(0%)' : 'translateX(-35%)',
               }}
             />
           </div>

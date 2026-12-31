@@ -8,14 +8,14 @@ interface TiltCard3DProps {
 }
 
 /**
- * Interactive 60fps 3D perspective tilt surface with dynamic specular champagne sheen.
+ * Interactive 60fps 3D perspective tilt surface with clean specular highlight.
  * Respects prefers-reduced-motion automatically.
  */
 export function TiltCard3D({
   children,
   className = '',
-  maxTilt = 9,
-  glareOpacity = 0.16,
+  maxTilt = 6,
+  glareOpacity = 0.2,
 }: TiltCard3DProps) {
   const ref = useRef<HTMLDivElement | null>(null);
   const [transform, setTransform] = useState('perspective(1200px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)');
@@ -33,7 +33,7 @@ export function TiltCard3D({
     const rotX = (0.5 - py) * maxTilt * 2;
 
     setTransform(
-      `perspective(1200px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale3d(1.02,1.02,1.02)`,
+      `perspective(1200px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale3d(1.015,1.015,1.015)`,
     );
     setGlare({ x: px * 100, y: py * 100, active: true });
   };
@@ -52,13 +52,12 @@ export function TiltCard3D({
       style={{ transform }}
     >
       {children}
-      {/* Dynamic Champagne Specular Sheen */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 rounded-[inherit] transition-opacity duration-500"
         style={{
           opacity: glare.active ? 1 : 0,
-          background: `radial-gradient(circle 340px at ${glare.x}% ${glare.y}%, rgba(238,245,251,${glareOpacity}), transparent 68%)`,
+          background: `radial-gradient(circle 340px at ${glare.x}% ${glare.y}%, rgba(255,255,255,${glareOpacity}), transparent 68%)`,
         }}
       />
     </div>

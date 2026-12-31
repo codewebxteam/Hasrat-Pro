@@ -238,6 +238,147 @@ export const WHOLESALE_HUBS = [
   },
 ] as const;
 
+export const ALL_BUSINESS_CATEGORIES = [
+  {
+    id: 'hospital-doctor',
+    title: 'Hospital & Doctors',
+    tag: 'Healthcare',
+    detail: 'No-queue OPD token booking, verified specialists, live slot counts & clinic timings.',
+    href: '#doctors',
+    poster: '/images/franchise/hospital-doctor.jpg',
+  },
+  {
+    id: 'property',
+    title: 'Property & Real Estate',
+    tag: 'Real Estate',
+    detail: 'RERA-verified plots, apartments, villas & commercial spaces with guided site visits.',
+    href: '#property',
+    poster: '/images/franchise/property-real-estate.jpg',
+  },
+  {
+    id: 'hotels',
+    title: 'Hotels & Stays',
+    tag: 'Hospitality',
+    detail: 'Partner hotels & guest houses operating under trusted Doodera co-branding with instant bookings.',
+    href: '#brand-partner',
+    poster: '/images/franchise/hotel-resort.jpg',
+  },
+  {
+    id: 'interior-designer',
+    title: 'Interior & Designers',
+    tag: 'Design Studio',
+    detail: '3D walkthroughs, modular kitchens, false ceilings & complete home or showroom interiors.',
+    href: '#contractors',
+    poster: '/images/franchise/interior-construction.jpg',
+  },
+  {
+    id: 'civil-engineer-contractor',
+    title: 'Civil Engineers & Contractors',
+    tag: 'Construction',
+    detail: 'Structural engineers, thekedaars & turnkey builders with transparent per-sq.ft quotes.',
+    href: '#contractors',
+    poster: '/images/franchise/civil-contractors.jpg',
+  },
+  {
+    id: 'dress-fashion-manufacturer',
+    title: 'Dress & Fashion Manufacturers',
+    tag: 'Wholesale Apparel',
+    detail: 'Direct factory sarees, menswear, denim, kurtis & footwear at genuine thok rates.',
+    href: '#wholesale',
+    poster: '/images/franchise/fashion-hub.jpg',
+  },
+  {
+    id: 'hardware-manufacturer',
+    title: 'Wholesale Hardware Manufacturers',
+    tag: 'Hardware & Tools',
+    detail: 'Sanitary fittings, door hardware, fasteners, electricals & bulk construction supplies.',
+    href: '#brand-partner',
+    poster: '/images/franchise/wholesale-hardware.jpg',
+  },
+  {
+    id: 'beautician',
+    title: 'Beauticians & Salons',
+    tag: 'Beauty & Wellness',
+    detail: 'Bridal makeup, skincare, hair styling & verified local salon slot bookings.',
+    href: '#brand-partner',
+    poster: '/images/franchise/beauty-salon.jpg',
+  },
+  {
+    id: 'tailor-boutique',
+    title: 'Tailors & Boutiques',
+    tag: 'Custom Fashion',
+    detail: 'Designer stitching, bridal lehengas, bespoke ethnic wear & doorstep fitting orders.',
+    href: '#brand-partner',
+    poster: '/images/franchise/boutique-tailor.jpg',
+  },
+  {
+    id: 'retail-counter',
+    title: 'Retail Counters & Sellers',
+    tag: 'Local Retail',
+    detail: 'Neighborhood shops, showrooms & multi-category counters selling directly on Doodera.',
+    href: '#brand-partner',
+    poster: '/images/franchise/retail-counter.jpg',
+  },
+  {
+    id: 'furniture-decor',
+    title: 'Furniture & Home Decor',
+    tag: 'Living & Craft',
+    detail: 'Solid wood beds, sofas, dining sets, office furniture & curated home decor.',
+    href: '#brand-partner',
+    poster: '/images/franchise/furniture-decor.jpg',
+  },
+  {
+    id: 'mustard-oil-water',
+    title: 'Mustard Oil, Water Supplies & Essentials',
+    tag: 'FMCG & Daily Supply',
+    detail: 'Pure cold-pressed mustard oil, packaged drinking water & daily supplies sold under Doodera branding.',
+    href: '#brand-partner',
+    poster: '/images/franchise/mustard-oil-water.jpg',
+  },
+] as const;
+
+export const BRAND_PARTNER_EXAMPLES = [
+  {
+    sector: 'Mustard Oil & Water Supplies',
+    headline: 'Sell Your Mustard Oil & Water Under Doodera Branding',
+    desc: 'Local oil mills and packaged water plants can label & distribute jars, bottles, and pouches under the trusted Doodera identity while Doodera drives home, kirana, and bulk orders.',
+    badge: 'White-Label & Co-Brand',
+    poster: '/images/franchise/mustard-oil-water.jpg',
+  },
+  {
+    sector: 'Hotels & Guest Stays',
+    headline: 'OYO-Style Co-Branding for Hotels',
+    desc: 'Just like independent hotels partner with OYO for brand trust and bookings, hotels adopt Doodera branding at the front desk and receive continuous room bookings.',
+    badge: 'Hospitality Partner',
+    poster: '/images/franchise/hotel-resort.jpg',
+  },
+  {
+    sector: 'Hardware, Furniture & Retail Counters',
+    headline: 'Turn Local Counters into Branded Outlets',
+    desc: 'Hardware manufacturers, furniture showrooms, beauticians, tailors & boutiques display the Doodera Verified Partner seal to win instant buyer trust and steady leads.',
+    badge: 'Sales & Lead Engine',
+    poster: '/images/franchise/wholesale-hardware.jpg',
+  },
+] as const;
+
+export const BRAND_PARTNER_STEPS = [
+  {
+    step: '01',
+    title: 'List Your Business or Product',
+    detail: 'Join as a Manufacturer, Water/Oil Supplier, Hotel, Contractor, Salon, Boutique, Furniture Store, or Retail Counter.',
+  },
+  {
+    step: '02',
+    title: 'Adopt the Doodera Identity',
+    detail: 'Use Doodera co-branding on your product packaging, shop counter, or hotel facade so buyers trust your quality immediately.',
+  },
+  {
+    step: '03',
+    title: 'Receive Orders & Guaranteed Sales',
+    detail: 'Doodera promotes your listing inside the app and routes direct customer bookings, retail orders, and bulk RFQs straight to you.',
+  },
+] as const;
+
 export const APP_TABS = [
   {
     name: 'Home',
@@ -284,9 +425,16 @@ export const APP_FAQS: FaqItem[] = [
   {
     id: 'faq-1',
     category: 'General',
-    question: 'What is Doodera and what services can I use inside the app?',
+    question: 'What is Doodera and which businesses & services are available inside the app?',
     answer:
-      'Doodera is an all-in-one Android app that brings four daily and business needs under one roof: (1) No-Queue Doctor & Clinic Bookings, (2) Verified Property & Real Estate listings with Site Visits, (3) Civil Contractors (Thekedaar) & Interior Designers with simple Get-Quotes, and (4) Direct Wholesale Manufacturers & Thok Shops for Sarees, Mens Wear, Womens Kurtis, and Shoes.',
+      'Doodera is an all-in-one platform covering 12+ daily and business categories: Hospital & Doctors, Property & Real Estate, Hotels & Stays, Interior Designers, Civil Engineers & Contractors, Dress & Fashion Manufacturers, Wholesale Hardware Manufacturers, Beauticians & Salons, Tailors & Boutiques, Retail Counters & Sellers, Furniture & Home Decor, and Mustard Oil & Water Supplies.',
+  },
+  {
+    id: 'faq-9',
+    category: 'Brand Partner',
+    question: 'How does selling under the Doodera brand work (like OYO for hotels)?',
+    answer:
+      'Any manufacturer, water supply plant, mustard oil brand, hotel, hardware dealer, furniture showroom, salon, boutique, or retail counter can adopt Doodera branding on their storefront or products. Just like OYO brings bookings to partner hotels under one trusted brand, Doodera gives your business instant brand credibility and delivers direct customer bookings, retail orders, and bulk leads.',
   },
   {
     id: 'faq-2',

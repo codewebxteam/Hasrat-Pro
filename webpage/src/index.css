@@ -1,38 +1,53 @@
 @import "tailwindcss";
 
 /* ──────────────────────────────────────────────────────────────
-   DOODERA — ROYAL BLUE & TEAL COLOR SYSTEM
-   Matched to the mobile app theme (#0B3B91, #072766, #00A896, #EEF5FB)
+   DOODERA — MOBILE APP THEME SYSTEM
+   Matched 1:1 to the mobile app palette & surfaces:
+   - Primary Royal Blue: #0B3B91 / #072766 / #E8F0FC
+   - Secondary Teal:     #00A896 / #E4F7F5
+   - Light Surfaces:     #F8FAFC (background), #FFFFFF (cards), #EEF5FB (ice tint)
+   - Borders:            #E2E8F0 / #E8EFF7 / #CFE1F2
+   - Text Hierarchy:     #0F172A / #334155 / #64748B
    ────────────────────────────────────────────────────────────── */
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  --olive-abyss: #041536;
-  --olive-void: #072766;
-  --olive-dark: #0A3587;
-  --olive-base: #0B3B91;       /* App Theme: Royal Blue */
-  --olive-elevated: #124BA8;
-  --olive-mist: #475569;
+  --app-primary: #0B3B91;
+  --app-primary-dark: #072766;
+  --app-primary-light: #E8F0FC;
+  --app-secondary: #00A896;
+  --app-secondary-light: #E4F7F5;
+  --app-ice: #EEF5FB;
+  --app-ice-border: #CFE1F2;
 
-  --champagne-muted: #5FA8B8;
-  --champagne-deep: #00A896;   /* App Theme: Teal */
-  --champagne-base: #EEF5FB;   /* App Theme: Soft Ice Blue */
-  --champagne-silk: #E8F0FC;
-  --champagne-light: #FFFFFF;
+  --app-bg: #F8FAFC;
+  --app-surface: #FFFFFF;
+  --app-surface-muted: #F1F5F9;
+  --app-border: #E2E8F0;
+  --app-card-border: #E8EFF7;
 
-  --font-serif: "Cormorant Garamond", Georgia, serif;
-  --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  --app-text: #0F172A;
+  --app-text-secondary: #334155;
+  --app-text-muted: #64748B;
+
+  --app-success: #16A34A;
+  --app-success-bg: #DCFCE7;
+  --app-warning: #D97706;
+  --app-warning-bg: #FEF3C7;
+  --app-info: #0284C7;
+  --app-info-bg: #E0F2FE;
+
+  --font-display: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-  /* Native browser accent theming */
-  accent-color: var(--champagne-base);
+  accent-color: var(--app-primary);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: var(--olive-void);
-    color: var(--champagne-base);
+    background-color: var(--app-bg);
+    color: var(--app-text);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -41,85 +56,121 @@
 
   body {
     overflow-x: clip;
-    background-color: var(--olive-void);
+    background-color: var(--app-bg);
+    color: var(--app-text);
   }
 
-  /* Accessible custom focus rings */
   :focus-visible {
-    outline: 2px solid var(--champagne-base);
+    outline: 2px solid var(--app-primary);
     outline-offset: 3px;
   }
 
-  /* Themed scrollbar */
   ::-webkit-scrollbar {
     width: 8px;
   }
   ::-webkit-scrollbar-track {
-    background: var(--olive-abyss);
+    background: var(--app-surface-muted);
   }
   ::-webkit-scrollbar-thumb {
-    background: color-mix(in oklab, var(--champagne-base) 30%, var(--olive-base));
+    background: color-mix(in oklab, var(--app-primary) 30%, var(--app-ice-border));
     border-radius: 999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: color-mix(in oklab, var(--champagne-base) 55%, var(--olive-base));
+    background: color-mix(in oklab, var(--app-primary) 55%, var(--app-secondary));
   }
 }
 
-.font-serif-luxury {
-  font-family: var(--font-serif);
+.font-display-app {
+  font-family: var(--font-display);
 }
 
+/* Keep legacy class aliases mapped cleanly to app display typography */
+.font-serif-luxury,
 .font-display-luxury {
   font-family: var(--font-display);
 }
 
-/* ── Atmospheric Fine Film Grain Overlay ── */
-.film-grain {
-  pointer-events: none;
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  opacity: 0.04;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+/* ── App Signature Card Shadows & Surfaces ── */
+.app-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E8EFF7;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
 }
 
-/* ── Subtle Royal Ice & Teal Metallic Text Gradient ── */
-.text-champagne-metallic {
-  background: linear-gradient(
-    115deg,
-    #EEF5FB 0%,
-    #FFFFFF 36%,
-    #7DE3D8 66%,
-    #CFE1F2 100%
-  );
-  background-size: 220% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: champagneShimmer 8s ease-in-out infinite;
+.app-card-hover {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease;
 }
 
-.text-olive-metallic {
-  background: linear-gradient(
-    115deg,
-    #041536 0%,
-    #0B3B91 48%,
-    #00A896 82%,
-    #072766 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+.app-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: #CFE1F2;
+  box-shadow: 0 12px 28px rgba(11, 59, 145, 0.09);
 }
 
-@keyframes champagneShimmer {
+/* ── App Gradient Hero & Promo Surfaces ── */
+.app-hero-gradient {
+  background: linear-gradient(135deg, #F2F7FC 0%, #DCEEF8 100%);
+}
+
+.app-promo-gradient {
+  background: linear-gradient(110deg, #093380 0%, #0D57A6 60%, #0EA5A4 100%);
+}
+
+/* ── Subtle App Blueprint Dot Grid ── */
+.app-dot-grid {
+  background-image: radial-gradient(rgba(11, 59, 145, 0.11) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.app-dot-grid-light {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* ── Animated SVG Flow Line & Gentle Floating Elements ── */
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -44;
+  }
+}
+
+.animate-dash-flow {
+  stroke-dasharray: 8 6;
+  animation: dashFlow 2.2s linear infinite;
+}
+
+@keyframes floatGentle {
   0%, 100% {
-    background-position: 0% center;
+    transform: translateY(0px);
   }
   50% {
-    background-position: 100% center;
+    transform: translateY(-6px);
   }
+}
+
+.animate-float-gentle {
+  animation: floatGentle 4.8s ease-in-out infinite;
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 /* ── Kinetic Marquee ── */
@@ -148,7 +199,7 @@
     transform: translateY(0px) rotate(0deg);
   }
   50% {
-    transform: translateY(-10px) rotate(0.6deg);
+    transform: translateY(-8px) rotate(0.5deg);
   }
 }
 
@@ -186,7 +237,7 @@
 @keyframes heroRise {
   from {
     opacity: 0;
-    transform: translateY(28px);
+    transform: translateY(20px);
   }
   to {
     opacity: 1;
@@ -195,7 +246,7 @@
 }
 
 .hero-rise {
-  animation: heroRise 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: heroRise 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* ── SVG Monogram Stroke Draw ── */
@@ -212,10 +263,10 @@
 
 .monogram-draw {
   stroke-dasharray: 320;
-  animation: drawStroke 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: drawStroke 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* ── Scroll-Driven Progress Indicator & Parallax (Progressive Enhancement) ── */
+/* ── Scroll-Driven Progress Indicator (Progressive Enhancement) ── */
 @supports ((animation-timeline: view()) and (animation-range: entry)) {
   @keyframes scaleProgress {
     from {
@@ -232,25 +283,10 @@
     animation-timeline: scroll(root block);
   }
 
-  @keyframes parallaxDepth {
-    from {
-      transform: translateY(44px) scale(1.03);
-    }
-    to {
-      transform: translateY(-44px) scale(1);
-    }
-  }
-
-  .scroll-parallax-media {
-    animation: parallaxDepth linear both;
-    animation-timeline: view();
-    animation-range: entry 0% exit 100%;
-  }
-
   @keyframes revealUp {
     from {
       opacity: 0;
-      transform: translateY(34px);
+      transform: translateY(24px);
     }
     to {
       opacity: 1;
@@ -261,17 +297,16 @@
   .scroll-reveal {
     animation: revealUp linear both;
     animation-timeline: view();
-    animation-range: entry 0% entry 36%;
+    animation-range: entry 0% entry 32%;
   }
 }
 
-/* Fallback class toggled via IntersectionObserver when scroll-driven animations unsupported */
 .reveal-fallback {
   opacity: 0;
-  transform: translateY(28px);
+  transform: translateY(20px);
   transition:
-    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .reveal-fallback.is-visible {
   opacity: 1;
@@ -287,19 +322,12 @@
   transform-style: preserve-3d;
 }
 
-/* ── Frosted Smoked Glass Surfaces ── */
-.glass-olive {
-  background: color-mix(in oklab, var(--olive-dark) 62%, transparent);
-  backdrop-filter: blur(20px) saturate(115%);
-  -webkit-backdrop-filter: blur(20px) saturate(115%);
-  border: 1px solid color-mix(in oklab, var(--champagne-base) 20%, transparent);
-}
-
-.glass-champagne {
-  background: color-mix(in oklab, var(--champagne-silk) 68%, transparent);
-  backdrop-filter: blur(18px) saturate(115%);
-  -webkit-backdrop-filter: blur(18px) saturate(115%);
-  border: 1px solid color-mix(in oklab, var(--olive-base) 18%, transparent);
+/* ── Frosted White App Header Surface ── */
+.glass-app-header {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(16px) saturate(130%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  border: 1px solid #E2E8F0;
 }
 
 /* ── Native Modal <dialog> Styling & Scroll Containment ── */
@@ -309,16 +337,31 @@ dialog.doodera-dialog {
   background: transparent;
   max-width: min(92vw, 960px);
   width: 100%;
-  max-height: 90vh;
+  max-height: 92vh;
   margin: auto;
-  overflow: auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   opacity: 0;
-  transform: scale(0.94) translateY(18px);
+  transform: scale(0.95) translateY(16px);
   transition:
-    opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-    overlay 0.38s allow-discrete,
-    display 0.38s allow-discrete;
+    opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    overlay 0.32s allow-discrete,
+    display 0.32s allow-discrete;
+}
+
+dialog.doodera-dialog::-webkit-scrollbar,
+dialog.doodera-dialog *::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+dialog.doodera-dialog * {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 dialog.doodera-dialog[open] {
@@ -329,7 +372,7 @@ dialog.doodera-dialog[open] {
 @starting-style {
   dialog.doodera-dialog[open] {
     opacity: 0;
-    transform: scale(0.94) translateY(18px);
+    transform: scale(0.95) translateY(16px);
   }
 }
 
@@ -340,14 +383,14 @@ dialog.doodera-dialog:modal {
 dialog.doodera-dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
-  background: color-mix(in oklab, var(--olive-abyss) 78%, transparent);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: rgba(15, 23, 42, 0.52);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   opacity: 0;
   transition:
-    opacity 0.35s ease,
-    overlay 0.35s allow-discrete,
-    display 0.35s allow-discrete;
+    opacity 0.3s ease,
+    overlay 0.3s allow-discrete,
+    display 0.3s allow-discrete;
 }
 
 dialog.doodera-dialog[open]::backdrop {
@@ -374,10 +417,10 @@ dialog.doodera-dialog[open]::backdrop {
   inline-size: 1rem;
   block-size: 1rem;
   flex-shrink: 0;
-  background-color: currentColor;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+  background-color: var(--app-primary);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
     no-repeat center / contain;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
     no-repeat center / contain;
   rotate: -90deg;
 }
@@ -402,7 +445,7 @@ details:not([open])::details-content {
   }
   details::details-content {
     transition: block-size, content-visibility, display;
-    transition-duration: 0.32s;
+    transition-duration: 0.28s;
     transition-timing-function: ease-in-out;
     transition-behavior: allow-discrete;
   }
@@ -417,10 +460,11 @@ details:not([open])::details-content {
   .animate-slow-float,
   .animate-orbit-slow,
   .animate-orbit-reverse,
-  .text-champagne-metallic,
+  .animate-dash-flow,
+  .animate-float-gentle,
+  .animate-pulse-ring,
   .hero-rise,
   .monogram-draw,
-  .scroll-parallax-media,
   .scroll-reveal,
   .scroll-progress-bar {
     animation: none !important;

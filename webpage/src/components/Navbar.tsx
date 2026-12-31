@@ -4,50 +4,56 @@ import { DooderaLogo } from './DooderaLogo';
 import { PlayStoreBadge } from './PlayStoreBadge';
 
 interface NavbarProps {
-  tone: 'dark' | 'light';
+  tone?: 'dark' | 'light';
   onDownloadClick: () => void;
 }
 
 const NAV_LINKS = [
+  { label: 'Businesses', href: '#businesses' },
   { label: 'Doctors', href: '#doctors' },
   { label: 'Property', href: '#property' },
   { label: 'Contractors', href: '#contractors' },
   { label: 'Wholesale', href: '#wholesale' },
-  { label: 'How It Works', href: '#app' },
+  { label: 'Brand Partner', href: '#brand-partner' },
   { label: 'FAQs', href: '#faqs' },
 ] as const;
 
-export function Navbar({ tone, onDownloadClick }: NavbarProps) {
+/**
+ * Clean white app header bar inspired directly by mobile's HasratHeader:
+ * Crisp white background (#FFFFFF), subtle #E2E8F0 border, and signature
+ * top-right Teal (#00A896) + Royal Blue (#0B3B91) abstract wave accent.
+ */
+export function Navbar({ onDownloadClick }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 36);
+    const onScroll = () => setScrolled(window.scrollY > 18);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const isLightSurface = tone === 'light' && scrolled;
-
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          scrolled ? 'py-2.5 px-3 sm:px-6 md:px-8' : 'py-3.5 px-3.5 sm:px-6 md:px-10'
+        className={`sticky top-0 left-0 right-0 z-50 bg-[#FFFFFF]/95 backdrop-blur-md border-b border-[#E2E8F0] transition-shadow duration-300 overflow-hidden ${
+          scrolled ? 'shadow-[0_6px_24px_rgba(15,23,42,0.07)]' : ''
         }`}
       >
-        <div
-          className={`mx-auto max-w-7xl flex items-center justify-between gap-2 rounded-full transition-all duration-500 ${
-            scrolled
-              ? isLightSurface
-                ? 'glass-champagne px-3.5 sm:px-5 py-2 shadow-[0_12px_40px_rgba(7,39,102,0.12)]'
-                : 'glass-olive px-3.5 sm:px-5 py-2 shadow-[0_12px_40px_rgba(0,0,0,0.28)]'
-              : 'px-1.5 sm:px-2 py-1'
-          }`}
+        {/* Top-right Teal + Royal Blue decorative wave (matches mobile HasratHeader) */}
+        <svg
+          viewBox="0 0 210 72"
+          className="pointer-events-none absolute top-0 right-0 h-full w-auto opacity-95 hidden sm:block"
+          aria-hidden="true"
         >
+          <path d="M55,0 Q105,48 210,22 L210,0 Z" fill="#00A896" opacity="0.22" />
+          <path d="M112,0 Q145,48 210,64 L210,0 Z" fill="#0B3B91" opacity="0.14" />
+        </svg>
+
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 md:px-10 h-16 sm:h-[70px] flex items-center justify-between gap-3">
           <a href="#top" aria-label="Doodera Home" className="shrink-0">
-            <DooderaLogo variant={isLightSurface ? 'dark' : 'light'} size="sm" />
+            <DooderaLogo variant="dark" size="sm" showTagline />
           </a>
 
           <nav aria-label="Primary" className="hidden lg:flex items-center gap-6">
@@ -55,90 +61,72 @@ export function Navbar({ tone, onDownloadClick }: NavbarProps) {
               <a
                 key={link.href}
                 href={link.href}
-                className={`text-[11px] uppercase tracking-[0.22em] font-medium transition-opacity duration-300 opacity-75 hover:opacity-100 whitespace-nowrap ${
-                  isLightSurface ? 'text-[#072766]' : 'text-[#EEF5FB]'
-                }`}
+                className="text-xs font-bold tracking-wide text-[#334155] hover:text-[#0B3B91] transition-colors whitespace-nowrap"
               >
                 {link.label}
               </a>
             ))}
           </nav>
 
-          <div className="flex items-center gap-2 shrink-0">
-            {/* Compact Download App button for phone view */}
+          <div className="flex items-center gap-2.5 shrink-0">
             <span className="sm:hidden">
-              <PlayStoreBadge
-                variant={isLightSurface ? 'dark' : 'light'}
-                size="xs"
-                onClick={onDownloadClick}
-              />
+              <PlayStoreBadge variant="primary" size="xs" onClick={onDownloadClick} />
             </span>
 
-            {/* Play Store pill for tablet/desktop */}
             <span className="hidden sm:inline-flex">
-              <PlayStoreBadge
-                variant={isLightSurface ? 'dark' : 'light'}
-                size="sm"
-                onClick={onDownloadClick}
-              />
+              <PlayStoreBadge variant="primary" size="sm" onClick={onDownloadClick} />
             </span>
 
             <button
               type="button"
               onClick={() => setMenuOpen(true)}
               aria-label="Open navigation menu"
-              className={`lg:hidden h-8 w-8 sm:h-9 sm:w-9 rounded-full flex items-center justify-center border transition cursor-pointer shrink-0 ${
-                isLightSurface
-                  ? 'border-[#0B3B91]/25 text-[#072766]'
-                  : 'border-[#EEF5FB]/25 text-[#EEF5FB]'
-              }`}
+              className="lg:hidden h-9 w-9 rounded-xl flex items-center justify-center border border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A] hover:border-[#0B3B91]/40 hover:text-[#0B3B91] transition cursor-pointer shrink-0"
             >
               <Menu className="h-4 w-4" />
             </button>
           </div>
         </div>
 
-        {/* Hairline Scroll Progress Bar */}
+        {/* Hairline Royal Blue → Teal Scroll Progress Bar */}
         <div
           aria-hidden="true"
-          className="scroll-progress-bar fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#0B3B91] via-[#00A896] to-[#E8F0FC] z-[65]"
+          className="scroll-progress-bar absolute bottom-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-[#0B3B91] via-[#00A896] to-[#0EA5A4]"
         />
       </header>
 
       {/* Mobile Fullscreen Navigation Drawer */}
       {menuOpen && (
-        <div className="fixed inset-0 z-[80] bg-[#041536]/98 backdrop-blur-xl flex flex-col justify-between p-7 text-[#EEF5FB]">
-          <div className="flex items-center justify-between">
-            <DooderaLogo variant="light" size="sm" />
+        <div className="fixed inset-0 z-[80] bg-[#F8FAFC] flex flex-col justify-between p-6 text-[#0F172A]">
+          <div className="flex items-center justify-between pb-4 border-b border-[#E2E8F0]">
+            <DooderaLogo variant="dark" size="sm" showTagline />
             <button
               type="button"
               onClick={() => setMenuOpen(false)}
               aria-label="Close navigation menu"
-              className="h-10 w-10 rounded-full border border-[#EEF5FB]/30 flex items-center justify-center cursor-pointer"
+              className="h-10 w-10 rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] text-[#0F172A] flex items-center justify-center cursor-pointer"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
 
-          <nav aria-label="Mobile" className="flex flex-col gap-4">
+          <nav aria-label="Mobile" className="flex flex-col gap-3 my-auto">
             {NAV_LINKS.map((link, idx) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className="flex items-baseline justify-between border-b border-[#EEF5FB]/15 pb-3.5 font-serif-luxury text-3xl font-light tracking-wide hover:text-[#FFFFFF]"
+                className="flex items-center justify-between rounded-2xl bg-[#FFFFFF] border border-[#E8EFF7] px-5 py-4 font-display-app text-lg font-bold text-[#0F172A] hover:border-[#0B3B91]/40 hover:text-[#0B3B91] shadow-sm transition"
               >
                 <span>{link.label}</span>
-                <span className="font-sans text-xs tracking-[0.26em] text-[#9DD6D0]">
-                  0{idx + 1}
-                </span>
+                <span className="text-xs font-extrabold text-[#00A896]">0{idx + 1}</span>
               </a>
             ))}
           </nav>
 
-          <div className="space-y-3">
+          <div className="space-y-3 pt-4 border-t border-[#E2E8F0]">
             <PlayStoreBadge
-              variant="light"
+              variant="primary"
               size="md"
               onClick={() => {
                 setMenuOpen(false);
@@ -146,8 +134,8 @@ export function Navbar({ tone, onDownloadClick }: NavbarProps) {
               }}
               className="w-full justify-center"
             />
-            <p className="text-center text-[11px] tracking-[0.18em] text-[#9DD6D0]/80">
-              Doodera — Doctors, Property, Contractors & Wholesale
+            <p className="text-center text-xs font-medium text-[#64748B]">
+              Doodera — Doctors, Property, Contractors &amp; Wholesale
             </p>
           </div>
         </div>
