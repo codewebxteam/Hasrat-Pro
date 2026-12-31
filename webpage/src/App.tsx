@@ -1657,6 +1657,33 @@ export default function App() {
             SECTION 7 — FREQUENTLY ASKED QUESTIONS
            ══════════════════════════════════════════════════════ */}
         <FaqAccordion />
+
+        {/* ══════════════════════════════════════════════════════
+            COMPACT FOUNDER & CEO STRIP (LOW VERTICAL HEIGHT)
+           ══════════════════════════════════════════════════════ */}
+        <section
+          aria-label="Founder and CEO"
+          className="bg-[#FFFFFF] border-t border-[#E2E8F0] py-5 sm:py-6 px-4 sm:px-6 md:px-10"
+        >
+          <div className="mx-auto max-w-6xl rounded-2xl border border-[#CFE1F2] bg-gradient-to-r from-[#F2F7FC] via-[#FFFFFF] to-[#E4F7F5]/65 px-5 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-2xs">
+            <div className="flex items-center gap-3.5">
+              <div className="h-10 w-10 rounded-full bg-gradient-to-br from-[#0B3B91] to-[#00A896] text-[#FFFFFF] font-display-app text-sm font-black flex items-center justify-center shrink-0 shadow-xs">
+                HA
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 className="font-display-app text-base sm:text-lg font-extrabold text-[#0F172A]">
+                  Hasrat Ali
+                </h2>
+                <span className="rounded-full bg-[#0B3B91] text-[#FFFFFF] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider">
+                  Founder &amp; CEO
+                </span>
+              </div>
+            </div>
+            <p className="text-xs font-semibold text-[#334155] text-center sm:text-right">
+              Doodera — भारत के हर व्यापार और सेवा को एक भरोसेमंद डिजिटल पहचान।
+            </p>
+          </div>
+        </section>
       </main>
 
       {/* ══════════════════════════════════════════════════════
