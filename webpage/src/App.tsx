@@ -70,15 +70,27 @@ import { FaqAccordion } from '@/components/FaqAccordion';
 import { AppPhonePreview } from '@/components/AppPhonePreview';
 
 const MARQUEE_PHRASES = [
-  'बिना लाइन डॉक्टर बुकिंग',
-  'RERA-Verified प्रॉपर्टी',
-  'होटल एवं स्टे',
-  'कॉन्ट्रैक्टर व इंटीरियर',
-  'थोक (Wholesale) फैक्ट्री रेट',
-  'हार्डवेयर एवं फर्नीचर मार्ट',
-  'ब्यूटी सैलून एवं बुटीक',
-  'सरसों तेल व शुद्ध पानी सप्लाई',
-  'रिटेल काउंटर व ब्रांड पार्टनर',
+  'Perfume & Fragrances',
+  'Water Supply',
+  'Lehanga',
+  'Saree',
+  'Kurti',
+  'Electronics',
+  'Mobile',
+  'Sofa',
+  'Curtain',
+  'Wallpaper',
+  'Furniture',
+  'Footwear & Shoes',
+  'Mens Shirts & Jeans',
+  'Modular Kitchen',
+  'Home Decor & Lights',
+  'Hardware & Sanitary',
+  'Beauty & Cosmetics',
+  'Grocery & Spices',
+  'Tiles & Marble',
+  'Bedsheet & Mattress',
+  '& Much More',
 ];
 
 const HERO_MODULE_CARDS = [
@@ -140,7 +152,7 @@ const BUSINESS_ICONS: Record<string, typeof Stethoscope> = {
   'tailor-boutique': Scissors,
   'retail-counter': ShoppingBag,
   'furniture-decor': Armchair,
-  'mustard-oil-water': Droplets,
+  'perfume-water': Droplets,
 };
 
 const DIRECTORY_FILTERS = [
@@ -165,7 +177,7 @@ const CATEGORY_GROUP_MAP: Record<string, Exclude<DirectoryFilterId, 'all'>> = {
   'retail-counter': 'fashion',
   'hardware-manufacturer': 'fmcg',
   'furniture-decor': 'fmcg',
-  'mustard-oil-water': 'fmcg',
+  'perfume-water': 'fmcg',
 };
 
 const DOCTOR_SLOT_METERS = [
@@ -242,6 +254,24 @@ export default function App() {
       <Navbar onDownloadClick={openPlayModal} />
 
       <main>
+        {/* Top Auto-Scroll Products Marquee Strip (Just Below Navbar) */}
+        <div
+          aria-label="Popular product categories on Doodera"
+          className="relative overflow-hidden bg-[#FFFFFF] text-[#0B3B91] border-b border-[#E2E8F0] py-2.5 sm:py-3"
+        >
+          <div className="animate-marquee items-center">
+            {[...MARQUEE_PHRASES, ...MARQUEE_PHRASES].map((phrase, idx) => (
+              <span
+                key={`${phrase}-${idx}`}
+                className="inline-flex items-center gap-6 sm:gap-8 pr-6 sm:pr-8 font-display-app text-xs sm:text-sm font-extrabold tracking-wide whitespace-nowrap"
+              >
+                <span>{phrase}</span>
+                <span className="h-2 w-2 rotate-45 rounded-[2px] bg-[#00A896]" />
+              </span>
+            ))}
+          </div>
+        </div>
+
         {/* ══════════════════════════════════════════════════════
             HERO — MINIMAL TEXT, ADVANCED 3D INTERACTIVE SHOWCASE
            ══════════════════════════════════════════════════════ */}
@@ -278,24 +308,25 @@ export default function App() {
                       <span className="absolute inline-flex h-full w-full rounded-full bg-[#00A896] opacity-75 animate-ping" />
                       <span className="relative inline-flex h-2 w-2 rounded-full bg-[#00A896]" />
                     </span>
-                    Doodera • 12+ सेवाएं &amp; व्यापार
+                    Doodera • 12+ Services &amp; Businesses
                   </div>
 
                   <h1
-                    className="hero-rise font-display-app text-[clamp(2.35rem,5.2vw,4.15rem)] font-black leading-[1.04] tracking-tight"
+                    className="hero-rise font-display-app text-[clamp(1.75rem,3.4vw,2.9rem)] font-black leading-[1.12] tracking-tight"
                     style={{ animationDelay: '0.08s' }}
                   >
-                    <span className="block text-[#0F172A]">One Brand.</span>
-                    <span className="block bg-gradient-to-r from-[#00A896] via-[#0B3B91] to-[#072766] bg-clip-text text-transparent">
-                      Every Service.
+                    <span className="text-[#0F172A]">Doodera Releases the </span>
+                    <span className="bg-gradient-to-r from-[#00A896] via-[#0B3B91] to-[#072766] bg-clip-text text-transparent">
+                      Best Businesses &amp; Professionals
                     </span>
+                    <span className="text-[#0F172A]"> for Everyone.</span>
                   </h1>
 
                   <p
                     className="hero-rise text-sm sm:text-base font-bold text-[#334155]"
                     style={{ animationDelay: '0.15s' }}
                   >
-                    बुक करें • सलाह लें • खरीदें • Doodera के साथ बेचें
+                    Book • Consult • Shop • Sell under Doodera
                   </p>
 
                   <div
@@ -309,7 +340,7 @@ export default function App() {
                       className="inline-flex items-center gap-2 rounded-full bg-[#00A896] px-5 py-3 text-xs font-extrabold tracking-wide text-[#FFFFFF] hover:bg-[#0B7A70] shadow-[0_8px_22px_rgba(0,168,150,0.28)] transition cursor-pointer"
                     >
                       <Award className="h-4 w-4" />
-                      ब्रांड पार्टनर बनें
+                      Become a Brand Partner
                     </button>
                   </div>
 
@@ -319,9 +350,9 @@ export default function App() {
                     style={{ animationDelay: '0.28s' }}
                   >
                     {[
-                      { val: '12+', lbl: 'व्यापार व सेवाएं', tone: 'text-[#0B3B91]' },
-                      { val: '0 Wait', lbl: 'सीधा OPD टोकन', tone: 'text-[#00A896]' },
-                      { val: 'Verified', lbl: 'भरोसेमंद ब्रांड', tone: 'text-[#16A34A]' },
+                      { val: '12+', lbl: 'Business Sectors', tone: 'text-[#0B3B91]' },
+                      { val: '0 Wait', lbl: 'Direct OPD Token', tone: 'text-[#00A896]' },
+                      { val: 'Verified', lbl: 'Trusted Brand', tone: 'text-[#16A34A]' },
                     ].map((m) => (
                       <div
                         key={m.lbl}
@@ -460,24 +491,6 @@ export default function App() {
           </div>
         </section>
 
-        {/* Clean White Marquee Strip */}
-        <div
-          aria-hidden="true"
-          className="relative overflow-hidden bg-[#FFFFFF] text-[#0B3B91] border-y border-[#E2E8F0] py-3.5"
-        >
-          <div className="animate-marquee items-center">
-            {[...MARQUEE_PHRASES, ...MARQUEE_PHRASES].map((phrase, idx) => (
-              <span
-                key={`${phrase}-${idx}`}
-                className="inline-flex items-center gap-8 pr-8 font-display-app text-sm sm:text-base font-bold whitespace-nowrap"
-              >
-                <span>{phrase}</span>
-                <span className="h-2 w-2 rotate-45 rounded-[2px] bg-[#00A896]" />
-              </span>
-            ))}
-          </div>
-        </div>
-
         {/* ══════════════════════════════════════════════════════
             ALL 12+ BUSINESS CATEGORIES & SERVICES ECOSYSTEM
            ══════════════════════════════════════════════════════ */}
@@ -496,12 +509,13 @@ export default function App() {
                   </p>
                 </div>
                 <h2 className="mt-3 font-display-app text-[clamp(1.85rem,3.8vw,2.9rem)] font-extrabold leading-[1.1] text-[#0F172A]">
-                  हर सेवा और व्यापार,{' '}
-                  <span className="text-[#0B3B91]">एक ही भरोसेमंद मंच पर।</span>
+                  Every service &amp; business,{' '}
+                  <span className="text-[#0B3B91]">under one trusted roof.</span>
                 </h2>
                 <p className="mt-2.5 max-w-2xl text-sm sm:text-[15px] text-[#334155] leading-relaxed">
-                  अस्पताल, प्रॉपर्टी, होटल, ठेकेदार, हार्डवेयर, फैशन, फर्नीचर, सैलून, बुटीक,
-                  दुकानदार और सरसों तेल व पानी सप्लाई — सभी 12+ व्यापार अब सीधे ग्राहकों से जुड़ें।
+                  Hospitals, property, hotels, contractors, hardware, fashion, furniture, salons,
+                  boutiques, retail counters, and perfume &amp; water supplies — all 12+
+                  business sectors connected directly with customers.
                 </p>
               </div>
               <button
@@ -691,8 +705,8 @@ export default function App() {
                     </p>
                   </div>
                   <h2 className="mt-3 font-display-app text-[clamp(1.9rem,4vw,3rem)] font-extrabold leading-[1.1] text-[#0F172A]">
-                    क्लिनिक के बाहर इंतज़ार नहीं।{' '}
-                    <span className="text-[#0B3B91]">सीधे टोकन बुक करें।</span>
+                    No waiting outside clinics.{' '}
+                    <span className="text-[#0B3B91]">Book tokens directly.</span>
                   </h2>
                   <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-[#334155]">
                     Most people waste hours waiting at hospitals only to discover the doctor is on
@@ -826,8 +840,8 @@ export default function App() {
                     </p>
                   </div>
                   <h2 className="mt-3 font-display-app text-[clamp(1.9rem,4vw,3rem)] font-extrabold leading-[1.1] text-[#0F172A]">
-                    पक्का भरोसा और RERA प्लॉट्स।{' '}
-                    <span className="text-[#00A896]">सीधा साइट विज़िट बुक करें।</span>
+                    Verified RERA plots &amp; homes.{' '}
+                    <span className="text-[#00A896]">Book site visits directly.</span>
                   </h2>
                   <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-[#334155]">
                     Explore residential plots, 2 &amp; 3 BHK apartments, duplex villas, and commercial
@@ -1055,8 +1069,8 @@ export default function App() {
                   </p>
                 </div>
                 <h2 className="mt-3 font-display-app text-[clamp(1.9rem,4vw,3rem)] font-extrabold leading-[1.1] text-[#0F172A]">
-                  ठेकेदार व इंटीरियर डिज़ाइनर से{' '}
-                  <span className="text-[#0B3B91]">सीधा और सही कोटेशन।</span>
+                  Direct &amp; transparent quotes from{' '}
+                  <span className="text-[#0B3B91]">contractors &amp; designers.</span>
                 </h2>
                 <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-[#334155]">
                   Check real contractor profiles before you call — see years of experience, number
@@ -1167,8 +1181,8 @@ export default function App() {
                     </p>
                   </div>
                   <h2 className="mt-3 font-display-app text-[clamp(1.9rem,4vw,3rem)] font-extrabold leading-[1.1] text-[#0F172A]">
-                    सीधे फैक्ट्री व थोक मंडी का रेट।{' '}
-                    <span className="text-[#00A896]">बिना बिचौलियों के।</span>
+                    Direct factory &amp; wholesale rates.{' '}
+                    <span className="text-[#00A896]">Zero middlemen.</span>
                   </h2>
                   <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-[#334155]">
                     Whether you run a retail shop or buy in bulk, browse verified manufacturers and
@@ -1302,7 +1316,7 @@ export default function App() {
         <ProductsShelf onBuyClick={openPlayModal} onSellClick={openPartnerModal} />
 
         {/* ══════════════════════════════════════════════════════
-            BRAND PARTNER — OYO-STYLE CO-BRANDING & SALES ENGINE
+            BRAND PARTNER — CO-BRANDING & DIRECT SALES ENGINE
            ══════════════════════════════════════════════════════ */}
         <section
           id="brand-partner"
@@ -1315,17 +1329,18 @@ export default function App() {
                 <div className="lg:col-span-7 space-y-4">
                   <div className="inline-flex items-center gap-2 rounded-full bg-white/15 border border-white/25 px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#99F6E4]">
                     <Award className="h-3.5 w-3.5 text-[#FACC15]" />
-                    Doodera Brand Partner Model (Like OYO for Hotels)
+                    Doodera Co-Branded Partner Model
                   </div>
                   <h2 className="font-display-app text-[clamp(1.9rem,4vw,3.1rem)] font-extrabold leading-[1.1] text-[#FFFFFF]">
-                    Doodera के नाम से अपना माल बेचें —{' '}
-                    <span className="text-[#99F6E4]">जैसे OYO ब्रांड से बिक्री।</span>
+                    Sell your products under the{' '}
+                    <span className="text-[#99F6E4]">Doodera brand</span> &amp; grow sales.
                   </h2>
                   <p className="text-sm sm:text-[15px] text-white/90 leading-relaxed max-w-2xl">
-                    जैसे सारे होटल <strong>OYO की ब्रांडिंग</strong> रखकर उनके नाम पर बुकिंग और
-                    सेल्स लाते हैं, वैसे ही <strong>सरसों तेल, पानी सप्लाई, होटल, हार्डवेयर,
-                    फर्नीचर, सैलून, बुटीक या रिटेल काउंटर</strong> — कोई भी व्यापार Doodera की
-                    पहचान अपनाकर अपना माल बेच सकता है और सीधे ग्राहक ऑर्डर पा सकता है।
+                    Adopt <strong>Doodera&apos;s trusted branding</strong> across your products,
+                    storefront, or hospitality property to gain instant buyer confidence. Whether
+                    you run <strong>perfume, water supplies, hotels, wholesale hardware,
+                    furniture, salons, boutiques, or retail counters</strong> — sell under the
+                    Doodera identity and receive direct customer bookings and orders.
                   </p>
                   <div className="pt-2 flex flex-wrap items-center gap-3">
                     <button
@@ -1519,8 +1534,8 @@ export default function App() {
                     </p>
                   </div>
                   <h2 className="mt-3 font-display-app text-[clamp(1.9rem,4vw,3rem)] font-extrabold leading-[1.1] text-[#0F172A]">
-                    पाँच आसान टैब।{' '}
-                    <span className="text-[#0B3B91]">कोई झंझट नहीं।</span>
+                    Five clean tabs.{' '}
+                    <span className="text-[#0B3B91]">Zero confusion.</span>
                   </h2>
                   <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-[#334155]">
                     Anyone can pick up Doodera and use it effortlessly from the very first minute.
@@ -1665,29 +1680,67 @@ export default function App() {
         <FaqAccordion />
 
         {/* ══════════════════════════════════════════════════════
-            COMPACT FOUNDER & CEO STRIP (LOW VERTICAL HEIGHT)
+            COMPACT FOUNDER & CEO STRIP (CENTERED WITH BRUSH ACCENTS)
            ══════════════════════════════════════════════════════ */}
         <section
           aria-label="Founder and CEO"
-          className="bg-[#FFFFFF] border-t border-[#E2E8F0] py-5 sm:py-6 px-4 sm:px-6 md:px-10"
+          className="bg-[#FFFFFF] border-t border-[#E2E8F0] py-4 sm:py-5 px-4 sm:px-6 md:px-10"
         >
-          <div className="mx-auto max-w-6xl rounded-2xl border border-[#CFE1F2] bg-gradient-to-r from-[#F2F7FC] via-[#FFFFFF] to-[#E4F7F5]/65 px-5 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-2xs">
-            <div className="flex items-center gap-3.5">
-              <div className="h-10 w-10 rounded-full bg-gradient-to-br from-[#0B3B91] to-[#00A896] text-[#FFFFFF] font-display-app text-sm font-black flex items-center justify-center shrink-0 shadow-xs">
-                HA
+          <div className="relative mx-auto max-w-4xl overflow-hidden rounded-2xl border border-[#CFE1F2] bg-gradient-to-r from-[#EEF5FB] via-[#FFFFFF] to-[#E4F7F5]/75 px-5 sm:px-10 py-4 sm:py-5 text-center shadow-[0_6px_22px_rgba(11,59,145,0.06)]">
+            <div className="relative z-10 flex flex-col items-center justify-center">
+              <div className="relative inline-flex items-center justify-center px-10 sm:px-14">
+                {/* Left Teal Organic Splash */}
+                <svg
+                  viewBox="0 0 64 48"
+                  className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 h-8 w-10 sm:h-10 sm:w-12"
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <linearGradient id="founderTealSplash" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="#14B8A6" />
+                      <stop offset="100%" stopColor="#0284C7" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M12,14 C22,6 42,8 52,18 C58,24 54,38 40,41 C26,44 10,38 7,27 C5,21 8,17 12,14 Z"
+                    fill="url(#founderTealSplash)"
+                    opacity="0.92"
+                  />
+                </svg>
+
+                <div>
+                  <h2 className="font-display-app text-xl sm:text-2xl font-black uppercase tracking-[0.06em] text-[#0F172A] leading-tight">
+                    HASRAT ALI
+                  </h2>
+                  <p className="mt-0.5 font-display-app text-sm sm:text-base font-extrabold text-[#0F172A]">
+                    Founder &amp; CEO
+                  </p>
+                </div>
+
+                {/* Right Royal Blue Organic Splash */}
+                <svg
+                  viewBox="0 0 56 52"
+                  className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 h-8 w-8 sm:h-10 sm:w-10"
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <linearGradient id="founderBlueSplash" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="#1D4ED8" />
+                      <stop offset="100%" stopColor="#072766" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M14,10 C26,5 42,10 47,22 C51,33 43,45 30,45 C17,45 8,36 9,23 C9,17 10,12 14,10 Z"
+                    fill="url(#founderBlueSplash)"
+                    opacity="0.94"
+                  />
+                </svg>
               </div>
-              <div className="flex flex-wrap items-center gap-2">
-                <h2 className="font-display-app text-base sm:text-lg font-extrabold text-[#0F172A]">
-                  Hasrat Ali
-                </h2>
-                <span className="rounded-full bg-[#0B3B91] text-[#FFFFFF] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider">
-                  Founder &amp; CEO
-                </span>
-              </div>
+
+              <p className="mt-2 text-xs sm:text-[13px] font-semibold text-[#334155] max-w-md leading-snug">
+                Doodera — Giving every business and service one trusted digital identity.
+              </p>
             </div>
-            <p className="text-xs font-semibold text-[#334155] text-center sm:text-right">
-              Doodera — भारत के हर व्यापार और सेवा को एक भरोसेमंद डिजिटल पहचान।
-            </p>
           </div>
         </section>
       </main>
@@ -1701,7 +1754,11 @@ export default function App() {
       >
         <div className="mx-auto max-w-7xl">
           {/* App Gradient Promo CTA Banner */}
-          <div className="relative overflow-hidden rounded-[2rem] app-promo-gradient app-dot-grid-light text-[#FFFFFF] p-7 sm:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-7 mb-14 shadow-[0_18px_44px_rgba(11,59,145,0.22)]">
+          <div className="relative overflow-hidden rounded-[2rem] app-promo-gradient text-[#FFFFFF] p-7 sm:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-7 mb-14 shadow-[0_18px_44px_rgba(11,59,145,0.22)]">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 app-dot-grid-light opacity-80"
+            />
             <svg
               viewBox="0 0 600 220"
               preserveAspectRatio="none"
@@ -1717,11 +1774,11 @@ export default function App() {
                 Available on Android
               </p>
               <h2 className="mt-2 font-display-app text-3xl sm:text-5xl font-extrabold text-[#FFFFFF]">
-                आज ही Doodera डाउनलोड करें।
+                Download Doodera today.
               </h2>
               <p className="mt-2 text-sm text-white/85 max-w-lg">
-                डॉक्टर, प्रॉपर्टी, ठेकेदार, थोक मंडी और ब्रांड पार्टनरशिप — अब सब कुछ एक ही आसान
-                Google Play ऐप में उपलब्ध।
+                Doctors, properties, contractors, wholesale markets &amp; brand partnerships — all
+                inside one easy-to-use app on Google Play.
               </p>
             </div>
             <PlayStoreBadge
@@ -1764,7 +1821,7 @@ export default function App() {
           </div>
 
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-semibold text-[#64748B]">
-            <p>© {new Date().getFullYear()} DOODERA. All rights reserved.</p>
+            <p>© 2027 DOODERA. All rights reserved.</p>
             <p>Doctors • Real Estate • Contractors • Wholesale Manufacturers</p>
           </div>
         </div>

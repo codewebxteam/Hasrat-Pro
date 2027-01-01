@@ -37,16 +37,16 @@ export function ProductsShelf({ onBuyClick, onSellClick }: ProductsShelfProps) {
               <span className="h-5 w-1 rounded-full bg-[#00A896]" aria-hidden="true" />
               <p className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.18em] font-bold text-[#00A896]">
                 <ShoppingBag className="h-3.5 w-3.5" />
-                Doodera Product Store • खरीदें व बेचें
+                Doodera Product Store • Buy &amp; Sell
               </p>
             </div>
             <h2 className="mt-2.5 font-display-app text-[clamp(1.85rem,3.8vw,2.85rem)] font-extrabold leading-[1.1] text-[#0F172A]">
-              छोटे से बड़े हर प्रोडक्ट्स,{' '}
-              <span className="text-[#0B3B91]">सीधे ऑर्डर करें या बेचें।</span>
+              Every product big or small,{' '}
+              <span className="text-[#0B3B91]">order or sell directly.</span>
             </h2>
             <p className="mt-2 text-sm sm:text-[15px] text-[#475569] max-w-2xl">
-              सरसों तेल और पानी से लेकर कपड़े, जूते, हार्डवेयर, फर्नीचर और सैलून प्रोडक्ट्स — Doodera
-              पर थोक या रिटेल में सीधे खरीदें और बेचें।
+              From perfume and drinking water to apparel, footwear, hardware, furniture, and
+              salon kits — buy or sell wholesale and retail directly on Doodera.
             </p>
           </div>
 

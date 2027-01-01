@@ -8,7 +8,7 @@ interface BrandPartnerModalProps {
 }
 
 const PARTNER_CATEGORIES = [
-  'Mustard Oil / Water Supplies',
+  'Perfume / Water Supplies',
   'Hotel & Guest Stays',
   'Wholesale Hardware Manufacturer',
   'Dress & Fashion Manufacturer',
@@ -94,8 +94,8 @@ export function BrandPartnerModal({ open, onClose }: BrandPartnerModalProps) {
           Sell Under the Doodera Brand
         </h3>
         <p className="mt-2 text-sm text-[#334155] leading-relaxed">
-          Like OYO for hotels — put Doodera&apos;s trusted identity on your products, hotel, or
-          retail counter and let our platform bring verified customers and bulk sales directly to you.
+          Put Doodera&apos;s trusted identity on your products, hotel, or retail counter and let our
+          platform bring verified customers and bulk sales directly to you.
         </p>
 
         <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
@@ -147,7 +147,7 @@ export function BrandPartnerModal({ open, onClose }: BrandPartnerModalProps) {
                   required
                   value={businessName}
                   onChange={(e) => setBusinessName(e.target.value)}
-                  placeholder="e.g. PureDrop Water Supply / Kisan Mustard Oil"
+                  placeholder="e.g. PureDrop Water Supply / Royal Attar & Perfume"
                   className="w-full rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] px-3.5 py-2.5 text-xs text-[#0F172A] placeholder:text-[#64748B] focus:border-[#0B3B91] focus:outline-none"
                 />
               </div>

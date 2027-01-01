@@ -131,7 +131,7 @@ export const PROPERTY_SAMPLE_LISTINGS = [
   {
     title: 'The Grand Atrium – 4 BHK Duplex Villa',
     location: 'Amar Shaheed Path, Lucknow',
-    price: 'Possession Dec 2026',
+    price: 'Possession Dec 2027',
     meta: 'Private Lawn • Smart Locks • EV Charging',
   },
   {
@@ -328,27 +328,27 @@ export const ALL_BUSINESS_CATEGORIES = [
     poster: '/images/franchise/furniture-decor.jpg',
   },
   {
-    id: 'mustard-oil-water',
-    title: 'Mustard Oil, Water Supplies & Essentials',
-    tag: 'FMCG & Daily Supply',
-    detail: 'Pure cold-pressed mustard oil, packaged drinking water & daily supplies sold under Doodera branding.',
+    id: 'perfume-water',
+    title: 'Perfume, Water Supplies & Essentials',
+    tag: 'Fragrance & Daily Supply',
+    detail: 'Luxury perfumes, attars, packaged drinking water & daily supplies sold under Doodera branding.',
     href: '#brand-partner',
-    poster: '/images/franchise/mustard-oil-water.jpg',
+    poster: '/images/franchise/perfume-water.jpg',
   },
 ] as const;
 
 export const BRAND_PARTNER_EXAMPLES = [
   {
-    sector: 'Mustard Oil & Water Supplies',
-    headline: 'Sell Your Mustard Oil & Water Under Doodera Branding',
-    desc: 'Local oil mills and packaged water plants can label & distribute jars, bottles, and pouches under the trusted Doodera identity while Doodera drives home, kirana, and bulk orders.',
+    sector: 'Perfume & Water Supplies',
+    headline: 'Sell Your Perfume & Water Under Doodera Branding',
+    desc: 'Perfume houses and packaged water plants can label & distribute signature bottles and jars under the trusted Doodera identity while Doodera drives home, retail, and bulk orders.',
     badge: 'White-Label & Co-Brand',
-    poster: '/images/franchise/mustard-oil-water.jpg',
+    poster: '/images/franchise/perfume-water.jpg',
   },
   {
     sector: 'Hotels & Guest Stays',
-    headline: 'OYO-Style Co-Branding for Hotels',
-    desc: 'Just like independent hotels partner with OYO for brand trust and bookings, hotels adopt Doodera branding at the front desk and receive continuous room bookings.',
+    headline: 'Co-Branded Partner Identity for Hotels',
+    desc: 'Independent hotels and guest houses adopt Doodera branding at the front desk to build instant guest trust and receive continuous room bookings.',
     badge: 'Hospitality Partner',
     poster: '/images/franchise/hotel-resort.jpg',
   },
@@ -380,22 +380,22 @@ export const BRAND_PARTNER_STEPS = [
 ] as const;
 
 export const SELLABLE_ICON_PRODUCTS = [
-  { id: 'mustard-oil', name: 'Mustard Oil', sub: 'सरसों का तेल', tag: 'Doodera Brand', image: '/images/products/mustard-oil.jpg' },
-  { id: 'water-cans', name: 'Water Cans', sub: '20L शुद्ध पानी', tag: 'Daily Supply', image: '/images/products/water-cans.jpg' },
-  { id: 'silk-sarees', name: 'Silk Sarees', sub: 'सूरत साड़ी', tag: 'Factory Rate', image: '/images/products/silk-sarees.jpg' },
-  { id: 'mens-shirts', name: 'Mens Shirts', sub: 'कॉटन शर्ट', tag: 'Thok Lot', image: '/images/products/mens-shirts.jpg' },
-  { id: 'denim-jeans', name: 'Denim Jeans', sub: 'टैंक रोड जींस', tag: 'MOQ Ready', image: '/images/products/denim-jeans.jpg' },
-  { id: 'kurtis-suits', name: 'Kurtis & Suits', sub: 'लेडीज़ कुर्ती', tag: 'Tiruppur Rate', image: '/images/products/kurtis-suits.jpg' },
-  { id: 'sports-shoes', name: 'Sports Shoes', sub: 'आगरा शूज़', tag: 'Carton Deal', image: '/images/products/sports-shoes.jpg' },
-  { id: 'door-hardware', name: 'Door Hardware', sub: 'लॉक व फिटिंग', tag: 'Wholesale', image: '/images/products/door-hardware.jpg' },
-  { id: 'sanitary-pipes', name: 'Pipes & Taps', sub: 'सैनिटरी आइटम', tag: 'Factory Rate', image: '/images/products/sanitary-pipes.jpg' },
-  { id: 'wooden-sofa', name: 'Wooden Sofa', sub: 'फर्नीचर सेट', tag: 'Showroom', image: '/images/products/wooden-sofa.jpg' },
-  { id: 'modular-kitchen', name: 'Kitchen Units', sub: 'मॉड्यूलर किचन', tag: 'Custom Fit', image: '/images/products/modular-kitchen.jpg' },
-  { id: 'beauty-kits', name: 'Beauty Kits', sub: 'सैलून प्रोडक्ट', tag: 'Verified', image: '/images/products/beauty-kits.jpg' },
-  { id: 'bridal-wear', name: 'Bridal Wear', sub: 'डिज़ाइनर लहंगा', tag: 'Boutique', image: '/images/products/bridal-wear.jpg' },
-  { id: 'led-lights', name: 'LED & Lights', sub: 'झूमर व लाइट्स', tag: 'Bulk Supply', image: '/images/products/led-lights.jpg' },
-  { id: 'spices-fmcg', name: 'Spices & Atta', sub: 'किराना व मसाले', tag: 'Retail Counter', image: '/images/products/spices-fmcg.jpg' },
-  { id: 'home-decor', name: 'Home Decor', sub: 'सजावट सामान', tag: 'Direct Buy', image: '/images/products/home-decor.jpg' },
+  { id: 'perfume', name: 'Perfume', sub: 'Luxury Fragrance', tag: 'Doodera Brand', image: '/images/products/perfume.jpg' },
+  { id: 'water-cans', name: 'Water Cans', sub: '20L Drinking Water', tag: 'Daily Supply', image: '/images/products/water-cans.jpg' },
+  { id: 'silk-sarees', name: 'Silk Sarees', sub: 'Surat Zari Silk', tag: 'Factory Rate', image: '/images/products/silk-sarees.jpg' },
+  { id: 'mens-shirts', name: 'Mens Shirts', sub: 'Pure Cotton', tag: 'Wholesale Lot', image: '/images/products/mens-shirts.jpg' },
+  { id: 'denim-jeans', name: 'Denim Jeans', sub: 'Stretch Denim', tag: 'MOQ Ready', image: '/images/products/denim-jeans.jpg' },
+  { id: 'kurtis-suits', name: 'Kurtis & Suits', sub: 'Embroidered Sets', tag: 'Tiruppur Rate', image: '/images/products/kurtis-suits.jpg' },
+  { id: 'sports-shoes', name: 'Sports Shoes', sub: 'Running & Casual', tag: 'Carton Deal', image: '/images/products/sports-shoes.jpg' },
+  { id: 'door-hardware', name: 'Door Hardware', sub: 'Locks & Fittings', tag: 'Wholesale', image: '/images/products/door-hardware.jpg' },
+  { id: 'sanitary-pipes', name: 'Pipes & Taps', sub: 'Bath & Plumbing', tag: 'Factory Rate', image: '/images/products/sanitary-pipes.jpg' },
+  { id: 'wooden-sofa', name: 'Wooden Sofa', sub: 'Teak Wood Sets', tag: 'Showroom', image: '/images/products/wooden-sofa.jpg' },
+  { id: 'modular-kitchen', name: 'Kitchen Units', sub: 'Custom Modular', tag: 'Custom Fit', image: '/images/products/modular-kitchen.jpg' },
+  { id: 'beauty-kits', name: 'Beauty Kits', sub: 'Salon Cosmetics', tag: 'Verified', image: '/images/products/beauty-kits.jpg' },
+  { id: 'bridal-wear', name: 'Bridal Wear', sub: 'Designer Lehenga', tag: 'Boutique', image: '/images/products/bridal-wear.jpg' },
+  { id: 'led-lights', name: 'LED & Lights', sub: 'Ceiling & Panels', tag: 'Bulk Supply', image: '/images/products/led-lights.jpg' },
+  { id: 'spices-fmcg', name: 'Spices & Atta', sub: 'Grocery & Staples', tag: 'Retail Counter', image: '/images/products/spices-fmcg.jpg' },
+  { id: 'home-decor', name: 'Home Decor', sub: 'Vases & Lamps', tag: 'Direct Buy', image: '/images/products/home-decor.jpg' },
 ] as const;
 
 export const APP_TABS = [
@@ -446,14 +446,14 @@ export const APP_FAQS: FaqItem[] = [
     category: 'General',
     question: 'What is Doodera and which businesses & services are available inside the app?',
     answer:
-      'Doodera is an all-in-one platform covering 12+ daily and business categories: Hospital & Doctors, Property & Real Estate, Hotels & Stays, Interior Designers, Civil Engineers & Contractors, Dress & Fashion Manufacturers, Wholesale Hardware Manufacturers, Beauticians & Salons, Tailors & Boutiques, Retail Counters & Sellers, Furniture & Home Decor, and Mustard Oil & Water Supplies.',
+      'Doodera is an all-in-one platform covering 12+ daily and business categories: Hospital & Doctors, Property & Real Estate, Hotels & Stays, Interior Designers, Civil Engineers & Contractors, Dress & Fashion Manufacturers, Wholesale Hardware Manufacturers, Beauticians & Salons, Tailors & Boutiques, Retail Counters & Sellers, Furniture & Home Decor, and Perfume & Water Supplies.',
   },
   {
     id: 'faq-9',
     category: 'Brand Partner',
-    question: 'How does selling under the Doodera brand work (like OYO for hotels)?',
+    question: 'How does selling under the Doodera brand work for businesses?',
     answer:
-      'Any manufacturer, water supply plant, mustard oil brand, hotel, hardware dealer, furniture showroom, salon, boutique, or retail counter can adopt Doodera branding on their storefront or products. Just like OYO brings bookings to partner hotels under one trusted brand, Doodera gives your business instant brand credibility and delivers direct customer bookings, retail orders, and bulk leads.',
+      'Any manufacturer, water supply plant, perfume brand, hotel, hardware dealer, furniture showroom, salon, boutique, or retail counter can adopt Doodera branding on their storefront or products. Just like leading hospitality networks bring bookings to partner properties under one trusted brand, Doodera gives your business instant brand credibility and delivers direct customer bookings, retail orders, and bulk leads.',
   },
   {
     id: 'faq-2',

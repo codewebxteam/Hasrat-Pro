@@ -20,11 +20,11 @@ interface EcosystemHubGraphicProps {
 
 const PARTNER_NODES = [
   {
-    id: 'oil-water',
-    label: 'Mustard Oil & Water',
-    metric: 'Direct Home & Kirana Supply',
+    id: 'perfume-water',
+    label: 'Perfume & Water',
+    metric: 'Direct Home & Retail Supply',
     growth: '+3.2× Repeat Orders',
-    detail: 'Sell 20L water jars, bottles & pure mustard oil with Doodera co-branded labels.',
+    detail: 'Sell 20L water jars, bottles & signature perfumes with Doodera co-branded labels.',
     icon: Droplets,
     color: 'bg-[#00A896]',
     pos: 'top-4 left-4 sm:top-6 sm:left-6',
@@ -32,7 +32,7 @@ const PARTNER_NODES = [
   {
     id: 'hotels',
     label: 'Hotels & Resorts',
-    metric: 'OYO-Style Room Bookings',
+    metric: 'Direct Room Bookings',
     growth: '85%+ Occupancy Boost',
     detail: 'Display Doodera branding on your hotel & receive direct app guest bookings.',
     icon: Hotel,
