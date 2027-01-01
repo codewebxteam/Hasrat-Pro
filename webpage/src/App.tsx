@@ -646,7 +646,41 @@ export default function App() {
           </div>
         </section>
 
-        <WaveDivider from="#FFFFFF" to="#F8FAFC" />
+        {/* ══════════════════════════════════════════════════════
+            INTERACTIVE SHOPPING HUB (SHOPPING, WHOLESALER, VENDOR & DESIGNER)
+           ══════════════════════════════════════════════════════ */}
+        <section
+          id="shopping"
+          className="relative bg-[#EEF5FB] app-dot-grid text-[#0F172A] py-16 md:py-22 px-4 sm:px-6 md:px-10 border-b border-[#CFE1F2]"
+        >
+          <div className="mx-auto max-w-7xl space-y-8">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 scroll-reveal">
+              <div>
+                <div className="inline-flex items-center gap-2.5">
+                  <span className="h-5 w-1 rounded-full bg-[#0B3B91]" aria-hidden="true" />
+                  <p className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.18em] font-bold text-[#0B3B91]">
+                    <ShoppingBag className="h-3.5 w-3.5 text-[#00A896]" />
+                    Smart Shopping Network
+                  </p>
+                </div>
+                <h2 className="mt-2.5 font-display-app text-[clamp(1.85rem,3.8vw,2.85rem)] font-extrabold leading-[1.1] text-[#0F172A]">
+                  Connecting{' '}
+                  <span className="text-[#00A896]">Shopping, Wholesalers, Vendors &amp; Designers.</span>
+                </h2>
+                <p className="mt-2 text-sm sm:text-[15px] text-[#334155] max-w-2xl">
+                  From everyday shopping and bulk wholesale supply to verified city vendors and
+                  custom fashion &amp; interior designers — explore every commerce link inside Doodera.
+                </p>
+              </div>
+            </div>
+
+            <div className="scroll-reveal">
+              <ShoppingHubGraphic onShopClick={openPlayModal} onSellClick={openPartnerModal} />
+            </div>
+          </div>
+        </section>
+
+        <WaveDivider from="#EEF5FB" to="#F8FAFC" />
 
         {/* ══════════════════════════════════════════════════════
             SECTION 1 — DOCTORS & CLINICS (IN-DEPTH)
@@ -1317,40 +1351,6 @@ export default function App() {
         <ProductsShelf onBuyClick={openPlayModal} onSellClick={openPartnerModal} />
 
         {/* ══════════════════════════════════════════════════════
-            INTERACTIVE SHOPPING HUB (DIRECT RETAIL & BULK SHOPPING)
-           ══════════════════════════════════════════════════════ */}
-        <section
-          id="shopping"
-          className="relative bg-[#EEF5FB] app-dot-grid text-[#0F172A] py-16 md:py-22 px-4 sm:px-6 md:px-10 border-b border-[#CFE1F2]"
-        >
-          <div className="mx-auto max-w-7xl space-y-8">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 scroll-reveal">
-              <div>
-                <div className="inline-flex items-center gap-2.5">
-                  <span className="h-5 w-1 rounded-full bg-[#0B3B91]" aria-hidden="true" />
-                  <p className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.18em] font-bold text-[#0B3B91]">
-                    <ShoppingBag className="h-3.5 w-3.5 text-[#00A896]" />
-                    Smart Shopping Network
-                  </p>
-                </div>
-                <h2 className="mt-2.5 font-display-app text-[clamp(1.85rem,3.8vw,2.85rem)] font-extrabold leading-[1.1] text-[#0F172A]">
-                  Connecting{' '}
-                  <span className="text-[#00A896]">Shopping, Wholesalers, Vendors &amp; Designers.</span>
-                </h2>
-                <p className="mt-2 text-sm sm:text-[15px] text-[#334155] max-w-2xl">
-                  From everyday shopping and bulk wholesale supply to verified city vendors and
-                  custom fashion &amp; interior designers — explore every commerce link inside Doodera.
-                </p>
-              </div>
-            </div>
-
-            <div className="scroll-reveal">
-              <ShoppingHubGraphic onShopClick={openPlayModal} onSellClick={openPartnerModal} />
-            </div>
-          </div>
-        </section>
-
-        {/* ══════════════════════════════════════════════════════
             BRAND PARTNER — CO-BRANDING & DIRECT SALES ENGINE
            ══════════════════════════════════════════════════════ */}
         <section
@@ -1725,7 +1725,7 @@ export default function App() {
             <div className="relative z-10 flex flex-col items-center justify-center">
               <div>
                 <h2 className="font-display-app text-xl sm:text-2xl font-black uppercase tracking-[0.06em] text-[#0F172A] leading-tight">
-                  HASRAT ALI
+                  HASARAT ALI
                 </h2>
                 <p className="mt-0.5 font-display-app text-sm sm:text-base font-extrabold text-[#0F172A]">
                   Founder &amp; CEO

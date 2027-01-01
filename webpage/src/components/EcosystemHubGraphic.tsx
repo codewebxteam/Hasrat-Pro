@@ -27,7 +27,7 @@ const PARTNER_NODES = [
     detail: 'Sell 20L water jars, bottles & signature perfumes with Doodera co-branded labels.',
     icon: Droplets,
     color: 'bg-[#00A896]',
-    pos: 'top-4 left-4 sm:top-6 sm:left-6',
+    pos: 'top-4 left-3 sm:top-6 sm:left-6',
   },
   {
     id: 'hotels',
@@ -37,7 +37,7 @@ const PARTNER_NODES = [
     detail: 'Display Doodera branding on your hotel & receive direct app guest bookings.',
     icon: Hotel,
     color: 'bg-[#0B3B91]',
-    pos: 'top-4 right-4 sm:top-6 sm:right-6',
+    pos: 'top-4 right-3 sm:top-6 sm:right-6',
   },
   {
     id: 'hardware',
@@ -47,7 +47,7 @@ const PARTNER_NODES = [
     detail: 'Connect wholesale hardware & furniture directly with contractors and buyers.',
     icon: Wrench,
     color: 'bg-[#0B3B91]',
-    pos: 'bottom-4 left-4 sm:bottom-6 sm:left-6',
+    pos: 'bottom-4 left-3 sm:bottom-6 sm:left-6',
   },
   {
     id: 'local',
@@ -57,7 +57,7 @@ const PARTNER_NODES = [
     detail: 'Beauticians, boutiques & retail counters get instant local discovery and slots.',
     icon: Sparkles,
     color: 'bg-[#00A896]',
-    pos: 'bottom-4 right-4 sm:bottom-6 sm:right-6',
+    pos: 'bottom-4 right-3 sm:bottom-6 sm:right-6',
   },
 ] as const;
 
@@ -143,7 +143,7 @@ export function EcosystemHubGraphic({ onPartnerClick }: EcosystemHubGraphicProps
               key={node.id}
               type="button"
               onClick={() => setSelectedIdx(idx)}
-              className={`absolute ${node.pos} z-10 max-w-[155px] sm:max-w-[195px] rounded-2xl border p-2.5 sm:p-3 text-left transition-all cursor-pointer ${
+              className={`absolute ${node.pos} z-10 w-[44%] sm:w-auto sm:max-w-[195px] rounded-2xl border p-2.5 sm:p-3 text-left transition-all cursor-pointer ${
                 isSelected
                   ? 'bg-[#EEF5FB] border-[#0B3B91] shadow-[0_10px_24px_rgba(11,59,145,0.16)] scale-[1.03]'
                   : 'bg-[#FFFFFF]/95 border-[#E2E8F0] shadow-sm hover:border-[#CFE1F2]'
@@ -204,14 +204,23 @@ export function EcosystemHubGraphic({ onPartnerClick }: EcosystemHubGraphicProps
             <span className="text-xs font-extrabold text-[#16A34A]">{activeNode.growth}</span>
           </div>
 
-          <div>
-            <h3 className="font-display-app text-xl sm:text-2xl font-extrabold text-[#0F172A]">
-              {activeNode.label}
-            </h3>
-            <p className="mt-1 text-xs font-bold text-[#00A896]">{activeNode.metric}</p>
-            <p className="mt-2 text-xs sm:text-sm text-[#475569] leading-relaxed">
-              {activeNode.detail}
-            </p>
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <h3 className="font-display-app text-xl sm:text-2xl font-extrabold text-[#0F172A]">
+                {activeNode.label}
+              </h3>
+              <p className="mt-1 text-xs font-bold text-[#00A896]">{activeNode.metric}</p>
+              <p className="mt-2 text-xs sm:text-sm text-[#475569] leading-relaxed">
+                {activeNode.detail}
+              </p>
+            </div>
+            {activeNode.id === 'perfume-water' && (
+              <img
+                src="/images/products/water-bottle.jpg"
+                alt="Doodera Pure Mineral Water 500ml"
+                className="h-20 w-20 rounded-2xl object-cover border border-[#CFE1F2] bg-[#F8FAFC] shadow-xs shrink-0"
+              />
+            )}
           </div>
 
           {/* Graphical Vector Bar & Growth Curve Widget */}
