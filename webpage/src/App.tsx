@@ -57,6 +57,7 @@ import { PlayStoreBadge } from '@/components/PlayStoreBadge';
 import { GooglePlayModal } from '@/components/GooglePlayModal';
 import { BrandPartnerModal } from '@/components/BrandPartnerModal';
 import { EcosystemHubGraphic } from '@/components/EcosystemHubGraphic';
+import { ShoppingHubGraphic } from '@/components/ShoppingHubGraphic';
 import {
   DoctorJourneyGraphic,
   PropertyVerificationGraphic,
@@ -308,7 +309,7 @@ export default function App() {
                       <span className="absolute inline-flex h-full w-full rounded-full bg-[#00A896] opacity-75 animate-ping" />
                       <span className="relative inline-flex h-2 w-2 rounded-full bg-[#00A896]" />
                     </span>
-                    Doodera • 12+ Services &amp; Businesses
+                    Doodera • 100+ Services &amp; Businesses
                   </div>
 
                   <h1
@@ -350,7 +351,7 @@ export default function App() {
                     style={{ animationDelay: '0.28s' }}
                   >
                     {[
-                      { val: '12+', lbl: 'Business Sectors', tone: 'text-[#0B3B91]' },
+                      { val: '100+', lbl: 'Business Sectors', tone: 'text-[#0B3B91]' },
                       { val: '0 Wait', lbl: 'Direct OPD Token', tone: 'text-[#00A896]' },
                       { val: 'Verified', lbl: 'Trusted Brand', tone: 'text-[#16A34A]' },
                     ].map((m) => (
@@ -479,7 +480,7 @@ export default function App() {
 
             {/* Minimal Bottom Hero Bar */}
             <div className="flex items-center justify-between gap-3 px-1 text-xs font-semibold text-[#64748B]">
-              <span>12+ Sectors • Live App &amp; Franchise Network</span>
+              <span>100+ Sectors • Live App &amp; Franchise Network</span>
               <a
                 href="#businesses"
                 className="inline-flex items-center gap-1.5 font-bold text-[#0B3B91] hover:text-[#00A896] transition shrink-0"
@@ -1316,6 +1317,40 @@ export default function App() {
         <ProductsShelf onBuyClick={openPlayModal} onSellClick={openPartnerModal} />
 
         {/* ══════════════════════════════════════════════════════
+            INTERACTIVE SHOPPING HUB (DIRECT RETAIL & BULK SHOPPING)
+           ══════════════════════════════════════════════════════ */}
+        <section
+          id="shopping"
+          className="relative bg-[#EEF5FB] app-dot-grid text-[#0F172A] py-16 md:py-22 px-4 sm:px-6 md:px-10 border-b border-[#CFE1F2]"
+        >
+          <div className="mx-auto max-w-7xl space-y-8">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 scroll-reveal">
+              <div>
+                <div className="inline-flex items-center gap-2.5">
+                  <span className="h-5 w-1 rounded-full bg-[#0B3B91]" aria-hidden="true" />
+                  <p className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.18em] font-bold text-[#0B3B91]">
+                    <ShoppingBag className="h-3.5 w-3.5 text-[#00A896]" />
+                    Smart Shopping Network
+                  </p>
+                </div>
+                <h2 className="mt-2.5 font-display-app text-[clamp(1.85rem,3.8vw,2.85rem)] font-extrabold leading-[1.1] text-[#0F172A]">
+                  Connecting{' '}
+                  <span className="text-[#00A896]">Shopping, Wholesalers, Vendors &amp; Designers.</span>
+                </h2>
+                <p className="mt-2 text-sm sm:text-[15px] text-[#334155] max-w-2xl">
+                  From everyday shopping and bulk wholesale supply to verified city vendors and
+                  custom fashion &amp; interior designers — explore every commerce link inside Doodera.
+                </p>
+              </div>
+            </div>
+
+            <div className="scroll-reveal">
+              <ShoppingHubGraphic onShopClick={openPlayModal} onSellClick={openPartnerModal} />
+            </div>
+          </div>
+        </section>
+
+        {/* ══════════════════════════════════════════════════════
             BRAND PARTNER — CO-BRANDING & DIRECT SALES ENGINE
            ══════════════════════════════════════════════════════ */}
         <section
@@ -1680,7 +1715,7 @@ export default function App() {
         <FaqAccordion />
 
         {/* ══════════════════════════════════════════════════════
-            COMPACT FOUNDER & CEO STRIP (CENTERED WITH BRUSH ACCENTS)
+            COMPACT FOUNDER & CEO STRIP (CENTERED)
            ══════════════════════════════════════════════════════ */}
         <section
           aria-label="Founder and CEO"
@@ -1688,53 +1723,13 @@ export default function App() {
         >
           <div className="relative mx-auto max-w-4xl overflow-hidden rounded-2xl border border-[#CFE1F2] bg-gradient-to-r from-[#EEF5FB] via-[#FFFFFF] to-[#E4F7F5]/75 px-5 sm:px-10 py-4 sm:py-5 text-center shadow-[0_6px_22px_rgba(11,59,145,0.06)]">
             <div className="relative z-10 flex flex-col items-center justify-center">
-              <div className="relative inline-flex items-center justify-center px-10 sm:px-14">
-                {/* Left Teal Organic Splash */}
-                <svg
-                  viewBox="0 0 64 48"
-                  className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 h-8 w-10 sm:h-10 sm:w-12"
-                  aria-hidden="true"
-                >
-                  <defs>
-                    <linearGradient id="founderTealSplash" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#14B8A6" />
-                      <stop offset="100%" stopColor="#0284C7" />
-                    </linearGradient>
-                  </defs>
-                  <path
-                    d="M12,14 C22,6 42,8 52,18 C58,24 54,38 40,41 C26,44 10,38 7,27 C5,21 8,17 12,14 Z"
-                    fill="url(#founderTealSplash)"
-                    opacity="0.92"
-                  />
-                </svg>
-
-                <div>
-                  <h2 className="font-display-app text-xl sm:text-2xl font-black uppercase tracking-[0.06em] text-[#0F172A] leading-tight">
-                    HASRAT ALI
-                  </h2>
-                  <p className="mt-0.5 font-display-app text-sm sm:text-base font-extrabold text-[#0F172A]">
-                    Founder &amp; CEO
-                  </p>
-                </div>
-
-                {/* Right Royal Blue Organic Splash */}
-                <svg
-                  viewBox="0 0 56 52"
-                  className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 h-8 w-8 sm:h-10 sm:w-10"
-                  aria-hidden="true"
-                >
-                  <defs>
-                    <linearGradient id="founderBlueSplash" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#1D4ED8" />
-                      <stop offset="100%" stopColor="#072766" />
-                    </linearGradient>
-                  </defs>
-                  <path
-                    d="M14,10 C26,5 42,10 47,22 C51,33 43,45 30,45 C17,45 8,36 9,23 C9,17 10,12 14,10 Z"
-                    fill="url(#founderBlueSplash)"
-                    opacity="0.94"
-                  />
-                </svg>
+              <div>
+                <h2 className="font-display-app text-xl sm:text-2xl font-black uppercase tracking-[0.06em] text-[#0F172A] leading-tight">
+                  HASRAT ALI
+                </h2>
+                <p className="mt-0.5 font-display-app text-sm sm:text-base font-extrabold text-[#0F172A]">
+                  Founder &amp; CEO
+                </p>
               </div>
 
               <p className="mt-2 text-xs sm:text-[13px] font-semibold text-[#334155] max-w-md leading-snug">

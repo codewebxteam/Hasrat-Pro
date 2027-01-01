@@ -57,7 +57,7 @@ export function Navbar({ onDownloadClick }: NavbarProps) {
             <DooderaLogo variant="dark" size="sm" showTagline />
           </a>
 
-          <nav aria-label="Primary" className="hidden lg:flex items-center gap-6">
+          <nav aria-label="Primary" className="hidden lg:flex items-center gap-4 xl:gap-6">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}

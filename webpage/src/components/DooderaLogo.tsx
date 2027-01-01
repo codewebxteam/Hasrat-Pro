@@ -47,21 +47,21 @@ export function DooderaLogo({
       </span>
 
       {showTagline && (
-        <span className="hidden sm:inline-flex items-center gap-2.5">
+        <span className="inline-flex items-center gap-2 sm:gap-2.5">
           <span
             aria-hidden="true"
-            className={`h-6 w-[1.5px] rounded-full ${
+            className={`h-5 sm:h-6 w-[1.5px] rounded-full ${
               isLight ? 'bg-[#FFFFFF]/30' : 'bg-[#CFE1F2]'
             }`}
           />
           <span
-            className={`text-[10px] uppercase tracking-[0.16em] font-extrabold leading-tight ${
-              isLight ? 'text-[#99F6E4]' : 'text-[#334155]'
+            className={`text-[9px] sm:text-[10px] font-semibold tracking-[0.03em] leading-[1.15] lowercase ${
+              isLight ? 'text-[#99F6E4]' : 'text-[#475569]'
             }`}
           >
-            All-in-One
+            all india
             <br />
-            Digital Platform
+            business network
           </span>
         </span>
       )}
