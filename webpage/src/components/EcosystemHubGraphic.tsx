@@ -24,7 +24,7 @@ const PARTNER_NODES = [
     label: 'Perfume & Water',
     metric: 'Direct Home & Retail Supply',
     growth: '+3.2× Repeat Orders',
-    detail: 'Sell 20L water jars, bottles & signature perfumes with Doodera co-branded labels.',
+    detail: 'Sell 500ml mineral water bottles & luxury perfumes with Doodera co-branded labels.',
     icon: Droplets,
     color: 'bg-[#00A896]',
     pos: 'top-4 left-3 sm:top-6 sm:left-6',
@@ -215,11 +215,18 @@ export function EcosystemHubGraphic({ onPartnerClick }: EcosystemHubGraphicProps
               </p>
             </div>
             {activeNode.id === 'perfume-water' && (
-              <img
-                src="/images/products/water-bottle.jpg"
-                alt="Doodera Pure Mineral Water 500ml"
-                className="h-20 w-20 rounded-2xl object-cover border border-[#CFE1F2] bg-[#F8FAFC] shadow-xs shrink-0"
-              />
+              <div className="flex items-center gap-1.5 shrink-0">
+                <img
+                  src="/images/products/perfume.jpg"
+                  alt="Doodera Luxury Perfume Bottle"
+                  className="h-16 w-16 rounded-2xl object-cover border border-[#CFE1F2] bg-[#F8FAFC] shadow-xs"
+                />
+                <img
+                  src="/images/products/water-bottle.jpg"
+                  alt="Doodera Pure Mineral Water 500ml"
+                  className="h-16 w-16 rounded-2xl object-cover border border-[#CFE1F2] bg-[#F8FAFC] shadow-xs"
+                />
+              </div>
             )}
           </div>
 

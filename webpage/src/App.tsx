@@ -66,6 +66,7 @@ import {
   WaveDivider,
 } from '@/components/SectionGraphics';
 import { PosterLightboxModal, type FranchisePreviewItem } from '@/components/PosterLightboxModal';
+import { CompactProductsCarousel } from '@/components/CompactProductsCarousel';
 import { ProductsShelf } from '@/components/ProductsShelf';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { AppPhonePreview } from '@/components/AppPhonePreview';
@@ -491,6 +492,11 @@ export default function App() {
             </div>
           </div>
         </section>
+
+        {/* ══════════════════════════════════════════════════════
+            COMPACT 24-PRODUCT CAROUSEL (DIRECT BELOW HERO)
+           ══════════════════════════════════════════════════════ */}
+        <CompactProductsCarousel onSelectProduct={setLightboxItem} />
 
         {/* ══════════════════════════════════════════════════════
             ALL 12+ BUSINESS CATEGORIES & SERVICES ECOSYSTEM

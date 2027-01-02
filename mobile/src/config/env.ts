@@ -10,6 +10,7 @@ export const mobileEnv = {
   imagekit: {
     publicKey: process.env.EXPO_PUBLIC_IMAGEKIT_PUBLIC_KEY ?? '',
     urlEndpoint: process.env.EXPO_PUBLIC_IMAGEKIT_URL_ENDPOINT ?? '',
+    authEndpoint: process.env.EXPO_PUBLIC_IMAGEKIT_AUTH_ENDPOINT ?? '/api/imagekit-auth',
   },
   useEmulators: process.env.EXPO_PUBLIC_USE_FIREBASE_EMULATORS === 'true',
 } as const;

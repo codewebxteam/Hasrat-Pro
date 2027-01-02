@@ -341,7 +341,7 @@ export const BRAND_PARTNER_EXAMPLES = [
   {
     sector: 'Mineral Water & Perfume',
     headline: 'Sell Pure Mineral Water & Perfume Under Doodera Branding',
-    desc: 'Packaged mineral water plants and perfume houses can label & distribute 500ml bottles, 20L jars, and fragrances under the trusted Doodera identity while Doodera drives retail and bulk orders.',
+    desc: 'Packaged mineral water plants and perfume houses can label & distribute 500ml water bottles and luxury fragrances under the trusted Doodera identity while Doodera drives retail and bulk orders.',
     badge: 'White-Label & Co-Brand',
     poster: '/images/products/water-bottle-full.jpg',
   },
@@ -381,7 +381,7 @@ export const BRAND_PARTNER_STEPS = [
 
 export const SELLABLE_ICON_PRODUCTS = [
   { id: 'perfume', name: 'Perfume', sub: 'Luxury Fragrance', tag: 'Doodera Brand', image: '/images/products/perfume.jpg' },
-  { id: 'water-cans', name: 'Mineral Water', sub: '500ml Pure Spring', tag: 'Doodera Brand', image: '/images/products/water-bottle.jpg' },
+  { id: 'water-bottles', name: 'Mineral Water', sub: '500ml Pure Water Bottle', tag: 'Doodera Brand', image: '/images/products/water-bottle.jpg' },
   { id: 'silk-sarees', name: 'Silk Sarees', sub: 'Surat Zari Silk', tag: 'Factory Rate', image: '/images/products/silk-sarees.jpg' },
   { id: 'mens-shirts', name: 'Mens Shirts', sub: 'Pure Cotton', tag: 'Wholesale Lot', image: '/images/products/mens-shirts.jpg' },
   { id: 'denim-jeans', name: 'Denim Jeans', sub: 'Stretch Denim', tag: 'MOQ Ready', image: '/images/products/denim-jeans.jpg' },

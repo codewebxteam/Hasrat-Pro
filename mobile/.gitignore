@@ -5,7 +5,8 @@ ios/
 dist/
 web-build/
 .env
-.env.local
+.env.*
+!.env.example
 .DS_Store
 *.tsbuildinfo
 
